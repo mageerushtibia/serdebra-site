@@ -10,27 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- Modal: Registrar Exiva -->
-  <div id="exivaModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-    <div class="w-full max-w-sm rounded-2xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-panel p-4 shadow-2xl space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-sm font-bold">📍 Registrar Último Exiva</h2>
-        <button id="closeExivaModalBtn" type="button" class="text-[#b99ab8] hover:text-[#f4e6f7]">✕</button>
-      </div>
-      <div class="text-xs text-[#b99ab8] dark:text-[#b99ab8]">
-        Onde <strong id="exivaModalPlayerName" class="text-[#f4e6f7] dark:text-[#f4e6f7]"></strong> foi visto?
-      </div>
-      <form id="exivaModalForm" class="space-y-2.5">
-        <input id="exivaModalLocationInput" type="text" maxlength="80" placeholder="Ex.: Carlin, Thais, Edron, Issavi..." class="w-full rounded-lg border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-bg px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-[#a855f7]">
-        <div class="flex flex-wrap gap-1" id="exivaQuickCities"></div>
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" id="cancelExivaModalBtn" class="rounded-lg border border-[#59203b] dark:border-obs-border px-3 py-1.5 text-xs font-semibold hover:bg-[#2e0f20] dark:hover:bg-obs-hover">Cancelar</button>
-          <button type="submit" class="rounded-lg bg-[#7f1d35] hover:bg-[#a855f7] text-white px-3.5 py-1.5 text-xs font-bold">Salvar Exiva</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -124,7 +103,7 @@
       font-size: 0.72rem !important;
     }
 
-    /* === TEMA ÚNICO v53: ROXO ARCANO + BORDÔ PROFUNDO + OURO ÂMBAR === */
+    /* === TEMA ÚNICO v54: ROXO ARCANO + BORDÔ PROFUNDO + OURO ÂMBAR === */
     .dark body {
       background:
         radial-gradient(circle at 84% 6%, rgba(168, 85, 247, 0.14), transparent 36%),
@@ -351,7 +330,7 @@
       color: var(--text-muted) !important;
     }
   
-    /* === v53: MAGEERUSH RUNES, CARVED STONE & ANTIQUE PARCHMENT SCOREBOARD === */
+    /* === v54: MAGEERUSH RUNES, CARVED STONE & ANTIQUE PARCHMENT SCOREBOARD === */
     .mage-plaque {
       background: linear-gradient(180deg, #322430 0%, #1d131c 100%);
       border: 1px solid #6e5669;
@@ -423,7 +402,7 @@
       text-shadow: 0 0 5px rgba(255, 123, 229, 0.55), 0 0 12px rgba(168, 85, 247, 0.35);
     }
   
-    /* === v53: TRONO DE FERUMBRAS (#8) - DIVERGENTES ROXO NEON, VS AMBAR NEON, RUNAS TEAM DIVERGENTES === */
+    /* === v54: TRONO DE FERUMBRAS (#8) - DIVERGENTES ROXO NEON, VS AMBAR NEON, RUNAS TEAM DIVERGENTES === */
     html {
       font-size: 16.5px;
     }
@@ -521,7 +500,7 @@
             <div class="font-feru text-sm font-extrabold text-[#f4e6f7] dark:text-[#f5b942] truncate">Serdebra</div>
             <div class="text-[10px] font-semibold text-[#b99ab8] dark:text-[#b5bac1] flex items-center gap-1.5">
               <span>War Monitor</span>
-              <span class="rounded-full bg-[#c9a24a]/20 border border-[#c9a24a]/50 px-1.5 py-0.2 text-[9px] font-bold text-[#e6c675]">v53</span>
+              <span class="rounded-full bg-[#c9a24a]/20 border border-[#c9a24a]/50 px-1.5 py-0.2 text-[9px] font-bold text-[#e6c675]">v54</span>
             </div>
           </div>
         </div>
@@ -739,6 +718,27 @@
 
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-4 right-4 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 rounded-lg bg-[#190b1a] dark:bg-[#2e0f20] text-white dark:text-[#f4e6f7] px-3.5 py-2 text-xs font-semibold shadow-lg"></div>
+
+  <!-- Modal: Registrar Exiva -->
+  <div id="exivaModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div class="w-full max-w-sm rounded-2xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-panel p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold">📍 Registrar Último Exiva</h2>
+        <button id="closeExivaModalBtn" type="button" class="text-[#b99ab8] hover:text-[#f4e6f7]">✕</button>
+      </div>
+      <div class="text-xs text-[#b99ab8] dark:text-[#b99ab8]">
+        Onde <strong id="exivaModalPlayerName" class="text-[#f4e6f7] dark:text-[#f4e6f7]"></strong> foi visto?
+      </div>
+      <form id="exivaModalForm" class="space-y-2.5">
+        <input id="exivaModalLocationInput" type="text" maxlength="80" placeholder="Ex.: Carlin, Thais, Edron, Issavi..." class="w-full rounded-lg border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-bg px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-[#a855f7]">
+        <div class="flex flex-wrap gap-1" id="exivaQuickCities"></div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="cancelExivaModalBtn" class="rounded-lg border border-[#59203b] dark:border-obs-border px-3 py-1.5 text-xs font-semibold hover:bg-[#2e0f20] dark:hover:bg-obs-hover">Cancelar</button>
+          <button type="submit" class="rounded-lg bg-[#7f1d35] hover:bg-[#a855f7] text-white px-3.5 py-1.5 text-xs font-bold">Salvar Exiva</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Modal: Edit Player Category -->
   <div id="categoryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
@@ -6536,10 +6536,17 @@
         const active = btn.dataset.view === state.view;
         btn.className = `view-tab w-full flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-semibold transition text-left ${
           active
-            ? 'bg-[#190b1a] text-white dark:bg-emerald-500 dark:text-[#f4e6f7] font-bold shadow-sm'
-            : 'text-[#b99ab8] dark:text-[#f4e6f7] hover:bg-[#2e0f20] dark:hover:bg-obs-hover'
+            ? 'active font-bold text-[#fff5fc]'
+            : 'text-[#b99ab8] hover:bg-[#3d152a] hover:text-[#f4e6f7]'
         }`;
+        if (active) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
       });
+      const heroCards = document.getElementById('guildSummaryCards');
+      if (heroCards) {
+        const showHero = (state.view === 'both');
+        heroCards.classList.toggle('hidden', !showHero);
+      }
       const filtersWrap = document.getElementById('sidebarFiltersSection');
       if (filtersWrap) {
         const hideFilters = ['exercise', 'sharexp', 'wheel', 'huntfinder', 'imbuements', 'indirect_hunteds', 'akatsukii', 'map', 'profile'].includes(state.view);
@@ -6680,9 +6687,15 @@
     document.getElementById('viewTabs').addEventListener('click', e => {
       const btn = e.target.closest('.view-tab');
       if (!btn) return;
+      if (!btn.dataset || !btn.dataset.view) return;
+      if (typeof e.preventDefault === 'function') e.preventDefault();
       state.view = btn.dataset.view;
       if (state.view === 'deaths') stopDeathAlert();
       render();
+      try {
+        if (typeof closeDrawer === 'function') closeDrawer();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      } catch (_) {}
     });
 
     document.getElementById('columnToggles').addEventListener('click', e => {
