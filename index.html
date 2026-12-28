@@ -103,7 +103,7 @@
       font-size: 0.72rem !important;
     }
 
-    /* === TEMA ÚNICO v54: ROXO ARCANO + BORDÔ PROFUNDO + OURO ÂMBAR === */
+    /* === TEMA ÚNICO v56: ROXO ARCANO + BORDÔ PROFUNDO + OURO ÂMBAR === */
     .dark body {
       background:
         radial-gradient(circle at 84% 6%, rgba(168, 85, 247, 0.14), transparent 36%),
@@ -291,7 +291,7 @@
     }
 
     /* Blindagem final contra vazamento de slate/zinc/gray/sky no modo escuro */
-    .dark .bg-white,
+    .dark .bg-[#240d1d],
     .dark .bg-[#240d1d],
     .dark .bg-[#2e0f20],
     .dark .bg-[#240d1d],
@@ -330,7 +330,7 @@
       color: var(--text-muted) !important;
     }
   
-    /* === v54: MAGEERUSH RUNES, CARVED STONE & ANTIQUE PARCHMENT SCOREBOARD === */
+    /* === v56: MAGEERUSH RUNES, CARVED STONE & ANTIQUE PARCHMENT SCOREBOARD === */
     .mage-plaque {
       background: linear-gradient(180deg, #322430 0%, #1d131c 100%);
       border: 1px solid #6e5669;
@@ -402,9 +402,19 @@
       text-shadow: 0 0 5px rgba(255, 123, 229, 0.55), 0 0 12px rgba(168, 85, 247, 0.35);
     }
   
-    /* === v54: TRONO DE FERUMBRAS (#8) - DIVERGENTES ROXO NEON, VS AMBAR NEON, RUNAS TEAM DIVERGENTES === */
+    /* === v56: TRONO DE FERUMBRAS (#8) - DIVERGENTES ROXO NEON, VS AMBAR NEON, RUNAS TEAM DIVERGENTES === */
     html {
-      font-size: 16.5px;
+      font-size: 14px;
+    }
+    @media (min-width: 640px) {
+      html { font-size: 15px; }
+    }
+    @media (min-width: 1024px) {
+      html { font-size: 16px; }
+    }
+    .overflow-x-auto, .overflow-auto {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
     }
     .feru-throne-panel {
       background: linear-gradient(180deg, rgba(16, 7, 18, 0.32) 0%, rgba(20, 8, 22, 0.62) 100%); backdrop-filter: blur(2px);
@@ -444,7 +454,7 @@
 <body class="bg-[#2e0f20] text-[#f4e6f7] dark:bg-obs-bg dark:text-[#f4e6f7] min-h-screen flex flex-col">
 
   <!-- Header -->
-  <header class="sticky top-0 z-30 border-b border-[#59203b] dark:border-obs-border bg-white/95 dark:bg-obs-panel/95 backdrop-blur px-3 sm:px-5 py-2.5">
+  <header class="sticky top-0 z-30 border-b border-[#59203b] dark:border-obs-border bg-[#240d1d]/95 dark:bg-obs-panel/95 backdrop-blur px-3 sm:px-5 py-2.5">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <button id="toggleSidebarBtn" class="inline-flex items-center justify-center rounded-lg border border-[#59203b] dark:border-obs-border px-2.5 py-1.5 text-xs font-bold hover:bg-[#2e0f20] dark:hover:bg-obs-hover transition" title="Mostrar/recolher menu lateral">
@@ -492,7 +502,7 @@
     <div id="sidebarBackdrop" class="hidden fixed inset-0 z-30 bg-black/50 lg:hidden"></div>
 
     <!-- Left Sidebar (NAVEGAÇÃO ESTILO TIBIA.COM + FILTROS CONTEXTUAIS) -->
-    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 shrink-0 -translate-x-full lg:translate-x-0 transition-all duration-200 bg-white dark:bg-obs-panel border-r border-[#59203b] dark:border-obs-border overflow-y-auto p-3 space-y-3.5">
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 shrink-0 -translate-x-full lg:translate-x-0 transition-all duration-200 bg-[#240d1d] dark:bg-obs-panel border-r border-[#59203b] dark:border-obs-border overflow-y-auto p-3 space-y-3.5">
       <div class="flex items-center justify-between pb-3 border-b border-[#59203b] dark:border-obs-border">
         <div class="flex items-center gap-2.5 min-w-0">
           <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCACAAIADASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAABQYDBAECBwAI/8QAOhAAAgEDAgQDBgMHBAMBAAAAAQIDAAQRBSEGEjFRE0FhFCIycYGhFUKRByMzUmKxwSTR4fAlcoJD/8QAGgEAAgMBAQAAAAAAAAAAAAAAAwQBAgUABv/EACcRAAICAQQBBQACAwAAAAAAAAECAAMRBBIhMUEFEyJRcSRhMrHB/9oADAMBAAIRAxEAPwD5g0244k4j1FdO04PLOyswiiwoCqMk5PYUP1H8UtZ3s7/2uGWM4eKXKlfmK6b+y/hkaPNdcRzTnkAe2tCB8Wdnb1/lH17Uz3elabxGng6hZrOi7IWJDp/6uN1/t6Vlaj1cU3lCMgd/s26vR7bqd5bDf8nz/wAzHqSayCaZv2hcO6Zw/qi2+mat7ajZ5o2X95CRjZiNj12I7GlmtKqxbUDr0Zi3VNS5RuxM5NZ3715VJOwNSCCQ+R/SiQeJHv3r2/etmUqcEGtTUzp7fvVjTpza39vc4J8KVXwPQ5qBQSdqu2dvzOuVZmPRRXA4OYSoMWBXuOer3DcRE6hBIhIUAx9GUVE2sXAgWC5QSoi8qMOo/wB6Gy3cem2yrbjknx7xB3FEOCpbLU5bmXUHT2iFQY16Bh5nFHSw2N/ZnoxfvtC5+R7lKZZ44zdRRPFEWwCx3zV3TdFvNRHtEjiKI/mPU/KpNcvBNFJDGvOO6jZaHLqd4LVbcTusajAUHyq3xB56kPsRsHkTGt21tBkQyMXVsN71WPxCT8K8V8mYr4cZPRVHWg87O7gEkg1c1UCOCKAHHKm49apn6iwfkkTrOvOoMNpaxeDZ2yBIYh+UDz+dVZjqE/D93DoQhe/K4TmkCkjz5SfzfOqPHvGehQ6Qt1w7rMF9LcAhQqFZo+/OrDKn1/SgnAXGI1O8Nnrsmn2swTMN7tD4jD8j49wkjo23TcnNeKr0V5rNrL14Pmbb+o0BxSG78jxFvSeAuJtUtNQu/ZfZzaPyut1mNpG8wCdttuuxyN6X4LGaSQqYyCpwQfI12ybUTxFpN1aWFyL6NWPPDFJyzLy9HUdSv0I74pHvdKmt9KvZrNU5LSMPMz5VwpONhjGfrWzo9czki74/QmNqPS61XepJHkxYjgtrdgshLPncDyqyzqrN4Sh1G4XGCRQt5ypPJsfM4q3pLtNLytk/KtSZaWKTtWTzQW15ama3yGHxIeooO8JDEY6U06Dpk8vtF9LGY4hkAY+I/Khd5c2sTuqkEg+W+f8Ab712YZ9K1ihiMZlbSbCW6uFSONmydz2o5qLW2lxNFAFMpHvP/tS82rXkORbyyQqf5GqrPNcXAMjNJIe5JqpPMOgWiohf8vuSXMzSuST1rOlrK+pW8cGfEkkCDHnk4xVWINkhxjA2qfTnm9qjaCXwpkYMr5wVPeiKeYh7bBg+czqnFxs7JFtIUUOIwuw+EY86XdK0hLrTrnUZWKxwHCjyY1W1Nr8v496G5p9yxHxUZ1CUafwvBYLtJL77gfrTZZXYkzfZhYxZhwItzMpuUCRghWHujzoi1hJM73V0OUtuE9K34bsidWga6j91wSmfM1NqFy6TSK7AHcYqmOMwAT45aIscTOQADRCC3SEZcZbHQ1qOaMiKFcyHqcbLWs8nhjkDZPme9LdzIQLWMmTNcvDMk0UsiSxtzRsjFSh7gjpRTiHjTV9Y0D8IljgjDsGuZ0z4lyR0Ldu5xsTvS6Tk71lUJHNjbvjaqNUjkFhyJVdTaSVQ9ymsroeSXPpnrTPoZ0+0tBcTXkYeXZB1K+pAoBM45DGqjB6kjJ/4qvvVozp6th3sOY6cQ64l1FHYaTITbRJymRm5GkY9TilO4iniBZ4xy9wNvtUcEhjfmzv86na8kUdfvXYEee0vyTKyfvTyAZz5UwgQyOthLAYXUcq+tAlliM6TKnhyIwb3eh37eVNOmwfjX+ojPM6nLYO4PrVeoNUawhRyYvX9u1vKyHyqqNjkDfvRzX1Zp35hurYoVHCWkCgEk1YGZl9Oy0qsZtD1G91Ky/CmCO2Mh367eQq/ZWV3qmsLFcZ5Y1BfPb/mqehafdLKjWqh5AQQoO5x3q411qWmzT88Kqzn3jnp8qYrORlpu1oyoPdntbvlg1iIwbrbHAx96oeG14811ISsRYn5ntWfZzeWdxcK3vRbn1raxvo00WWDl5puYlB86nOfyUY7jz1ABucA8gxnrVVicliazipoIGmPIBsdqXxPOl2fiEJOHb62kcX8TW7JsUY77jI+m9QXVv4cA6cq9O1P/GktueENG4huZ1MtzarbGEfE80I8Niewwqn61y69vZLhuaRhgbBQMAfIUSzavAnoPZqoUBfqRyuudt/WoHYkZ8q8SSa6V+zThTTl0W61rie2dBcqF0wMhJOMlpeUblduUbb+8R0oPcCMu20TnMNndzjMNtNIO6oTXp7K8g/i20sfzU11q8m0fTXikuJJjaeI8MksEBbkkX8vKcE5HnQzXprHVJFtdN03xlY48VpGMhXlByQPdG+2N8Y6mol3oCjluZzOWOWF2jmjdHU4ZWUgg+oNW9I1K90q8W8spOR12YHcMOxHmK6rqWmw8QcC2Wqy2yy3umk2d8QMyFV+CQ9/dwPpSJd8P24JeNnRWOQU94fp/wB/WpxFtzVsDPXN9Z6iGu8+E7bvHn4T/kVJp0cfhtdGNsD3Y8+ZoNdWU+k3UNw6JcW5b3XHwyd1PY+lMN/f2bwxz2h5kZfcUjHJ6Y7iphK7QSbHPX+4T4QvBBxNbW5bPihlY9zjNFuLLYvqUcUeB7RhRmkDTbprfWbW6JP7uZT966BxnLm2truPYxyqdu1PUEGkqfBjek1Hv1t/RgvRLfw/xC0bGSOX+9CtJiFxKlpGuG5j4j+YWjaHwtakcj3ZU5h6j/uaF6RJ7Pqt4igZ3wfrVWxxOcAYEo63w5faVcBZk8SFmwkqjY/MeRrWG2nRgoRlyMnbyrs+sabHJbukiAoQQRXMZpBfWic8jwORjmVOdDjvjDf3rD9N1b6pSGHIldT6UlDbkz+QZrIsrmyitfFmVYiSg58qCccxwe+B+lAV0qSedILZvGkkYJGir7zMTgAepovc6VqCq0qRi5iG5e3bnA+YG4+oqLRroWmpQ3BOPDJ3HVcqVz8xnP0rT2/cyLtRZuwwxOj/ALP+EOHtK0qfXL1ItWvLVlVTIvPbiUsVCovR8MGHO2xKnlG2ajtuKgvG9tfavz30CXBWWEtkuhBQgD5HYdNsedXv2a3cN3wQ+ncyie2vbfK5/KFcKflliaRZmks/HX2SyN4bgfvruAS/uwuCqg5/MTk/euZeMCaKnKpt/Y78U6BBHw6uk6RaTy3L6o06L4ZWPweQAN4jYUefntUmg6dBpFo0El5ZJeyZx4cbShO3vDAJ+Wa5ndaiqufaoPZhn+Lp8rLy+vhsSp+mK11HV9esfCeLVReWki5ilKZDDsQehHmKHjAwYS2x9+5R1Ol8L+JpEN7byssvtTF3aNw5LZxjl6gEE9R1Apd1C2SDVJltyGVieeFSD8+XyPfFLFtxxqUMqi9s7W7C4+PPNj55pv0HU4OKrZzbNHBd25BW3kjDtjurHrv/AN78CIi2W4g64to/AbKpLbynkcMPckP8r+aOPI/c0tXuiSW4efTOe4tsnxIuskJ9R5j70y6lFeadK0rAvGcpKxXZgT0ceR+f0qhFdFLoT28nJIvwM2+R/Ke47VMCyg8GKnOpXKHOO3kaeb6c3vDyuDnMatn1oZdHSb6V2utJuFnUEu1vIo6dTvg/rmsJrFjpunhbW2lliQ4X2hw+D16KMfqaIj4zDaSwUFh4MOyqBHYyspWQxAYOx3yT/igbnwOIH8g2fuKoQ609zqK3DTlwGyV6bfKt9TuVm1Dx48hTjlNEDZEcNwZAZ2njHXbePSriZAq8qFgc+nT9cVwyW9ZAoDHYd6Y+NdV/8WloG96RskegpGkkJPWsT0qo1IW+5pa6/L4EJjUp1cSJI6uOjKcEfUVJLq0txvdxQXLjo8ie+P8A6XBP1zQfxPWtWk9a095mczhhg8w5Z8QHTpZZLKAJLIvKS0jFQO3LtnB8zmh1xqNxPI0kkrMzfEc7mh5bJzWvMM124wIs2DA6lp53PQ1NplyAWsZzm2mPQ/lbyYdqoA5rzdNqrINhzmEmtRIWtWwtxG2AfJhUdnJfaZfLNAzRTRnqP7eora7naSO2uhtIF5HPfHT7VO8gmCPkDyJP5f8AiqHMMFR+436bxSL5BHeHw5+XDMepHYg7Ovz3H3rTVNLjZPabJVib8yJ/Dkz2/kJ/Q+lKYcEeHMvvDp6GmLgrUluLptGu2MnjKfAY+ZxkqfmOlSj54grtPt5zIraXxJVOeW5ToTsSR3/z9a8kaQ3N3awx/wCluFDhM/AcA4+9a6/bPZXvjKcmOQLJ/UPyt/g0Ju9Snt71vDdQPCAGRn4S2PttRQcRattrjMu6pw9bB7cW7NFNLtn8uev0+lSaZp87RJ+JFZFj2jT07nv6Cruh39lq8Kvcxv7REMbPhVJ8wBv+pqOeVbSV4GJPKPdb+ZfL5etDbUVtYUXgxt6xjevUX+KLky6mRuQgCihXNVvWMtfyE96piqUjCASL3JsJmC1aljWWFYAJOAN6JFyTMcxrK9au2+lXktrJdLbyNBGCXkA90Y9fP6VXlXw35OUDbOamQAezNBgeRrxNZIOa1byqJY5Esxk+yqvlnP3qdGwPQ9art7sCDuM/eiWg6PqetXPs+nWrzFRl26JGO7N0FRDp0JiFkuI+VvjQbHuPKiXAum3U3E9peRxsbe2mEjPjYkdFHck4o3acN6dpLql3jUr5jhYxkRKcZ+Hq31wMb4xW2r8RR2tq1tayLzfCZI8KgH8qAeX9X6esKuDmWufKgHuRcV3VoZ9TDAMrIEQ9feGMkfUHf0pBv3MkwbPNgYz33NT6neSXEmd1UHYd6ppggq3Q+farZih57EKcKzmK/YZ2ZN6YdTVLhGYn3lQkHPXpStowKXLk/lWmK35pLaZzn3Ym/wAUts/kKRHqBmkgwRxBAY7sYHxgN+tUfAYDmcrGP6jiinFdyj3irA3wIFJHlgmruncP28Mfi6s0jSkBjCrY5AenMe/oKLp+awTAam0CwgcxabwR0ZnPoMD70d4S0yC/M1zdRsbeEqgjB3kc7gE9sAminsWjj3fYIYzjq/N/vQzULy1tFaDT1i98jxVjyF2BHXPruBR4mbG7ML61qVmLGWJ/4PKYVVNlzjoo8gKTL05dG/pFb3U09zvIQAowqqMBR6Vpcf8A5jsgqD1LVNuzI60ILOqjqxxW2dt63slDXkeei7mqwrc8S7aWhvdUt7KNgpkkCBm6KO5+Q3ruXFQs+FOH4NL0WARRpFGqEgc0kjrku3dsbn5gdBXEdAkxrSMOvLKF38zGwH3rqfEOqx8Vfs7sdZtN7iz8G3v0843WMpz/APqw5SD8x5VZPMZBAViO5zfW9Um9kLxysGuWZQ2dzGDg7/1Nn6Cg9mxkBVmJI71m9fns7ZMENAHjYf8A0WH9z+lVoG5JAaG3Ii1TYfJluWLmznyqMQqFx51b67+RqrcSFHIAzQwT1HrFRfkZiGZraToCp2NMGlXSSw3CpIozHgAnGKWpJA67jBqJWZTlSQR0oiYU7vMUNm04B4n/2Q==" alt="Mageebot Ferumbras" class="h-10 w-10 rounded-full border-2 border-[#e09f2d] shadow-[0_0_16px_rgba(168,85,247,0.55)] object-cover shrink-0">
@@ -500,7 +510,7 @@
             <div class="font-feru text-sm font-extrabold text-[#f4e6f7] dark:text-[#f5b942] truncate">Serdebra</div>
             <div class="text-[10px] font-semibold text-[#b99ab8] dark:text-[#b5bac1] flex items-center gap-1.5">
               <span>War Monitor</span>
-              <span class="rounded-full bg-[#c9a24a]/20 border border-[#c9a24a]/50 px-1.5 py-0.2 text-[9px] font-bold text-[#e6c675]">v54</span>
+              <span class="rounded-full bg-[#c9a24a]/20 border border-[#c9a24a]/50 px-1.5 py-0.2 text-[9px] font-bold text-[#e6c675]">v56</span>
             </div>
           </div>
         </div>
@@ -564,6 +574,14 @@
           <button data-view="stamina" class="view-tab w-full flex items-center justify-between px-2.5 py-1.5 text-xs font-semibold text-left">
             <span>⚡ Stamina</span>
           </button>
+          <button data-view="xp_calc" class="view-tab w-full flex items-center justify-between px-2.5 py-1.5 text-xs font-semibold text-left">
+            <span class="flex items-center gap-2"><span>🧮</span><span>Calc. de Experiência</span></span>
+            <span class="text-[9px] font-mono-num px-1.5 py-0.5 rounded bg-[#3d152a] text-[#ff7be5]">XP</span>
+          </button>
+          <button data-view="anti_fuga" class="view-tab w-full flex items-center justify-between px-2.5 py-1.5 text-xs font-semibold text-left">
+            <span class="flex items-center gap-2"><span>🎭</span><span>Radar Anti-Fuga</span></span>
+            <span id="tabCountAntiFuga" class="text-[9px] font-mono-num px-1.5 py-0.5 rounded bg-[#3d152a] text-amber-300">0</span>
+          </button>
           <button data-view="huntfinder" class="view-tab w-full flex items-center justify-between px-2.5 py-1.5 text-xs font-semibold text-left">
             <span>🏹 Hunt Finder</span>
           </button>
@@ -626,11 +644,11 @@
         <div class="grid grid-cols-2 gap-2 text-[11px]">
           <label class="space-y-0.5">
             <span class="text-[#b99ab8] dark:text-[#b99ab8]">Avisar ≥</span>
-            <input id="alertThreshold" type="number" min="1" max="10" value="1" class="w-full rounded-md border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-bg px-2 py-1 font-mono-num">
+            <input id="alertThreshold" type="number" min="1" max="10" value="1" class="w-full rounded-md border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-bg px-2 py-1 font-mono-num">
           </label>
           <label class="space-y-0.5">
             <span class="text-[#b99ab8] dark:text-[#b99ab8]">Janela (min)</span>
-            <input id="alertWindow" type="number" min="1" max="30" value="5" class="w-full rounded-md border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-bg px-2 py-1 font-mono-num">
+            <input id="alertWindow" type="number" min="1" max="30" value="5" class="w-full rounded-md border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-bg px-2 py-1 font-mono-num">
           </label>
         </div>
         <label class="flex items-center gap-2 text-xs cursor-pointer pt-0.5">
@@ -697,7 +715,7 @@
       <section class="grid grid-cols-1 md:grid-cols-2 gap-3" id="guildSummaryCards"></section>
 
       <!-- Alert Banner (dynamic) -->
-      <div id="alertBanner" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/15 px-3.5 py-2 text-xs text-rose-700 dark:text-rose-200 flex items-center justify-between gap-2">
+      <div id="alertBanner" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/15 px-3.5 py-2 text-xs text-rose-300 dark:text-rose-200 flex items-center justify-between gap-2">
         <span id="alertBannerText" class="font-semibold"></span>
         <button id="dismissAlertBtn" class="text-rose-500 hover:text-rose-300 font-bold">✕</button>
       </div>
@@ -721,7 +739,7 @@
 
   <!-- Modal: Registrar Exiva -->
   <div id="exivaModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-    <div class="w-full max-w-sm rounded-2xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-panel p-4 shadow-2xl space-y-3">
+    <div class="w-full max-w-sm rounded-2xl border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-panel p-4 shadow-2xl space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-sm font-bold">📍 Registrar Último Exiva</h2>
         <button id="closeExivaModalBtn" type="button" class="text-[#b99ab8] hover:text-[#f4e6f7]">✕</button>
@@ -742,7 +760,7 @@
 
   <!-- Modal: Edit Player Category -->
   <div id="categoryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-    <div class="w-full max-w-xs rounded-2xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-panel p-4 shadow-2xl space-y-3">
+    <div class="w-full max-w-xs rounded-2xl border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-panel p-4 shadow-2xl space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-sm font-bold">Reclassificar Jogador</h2>
         <button id="closeModalBtn" class="text-[#b99ab8] hover:text-[#f4e6f7]">✕</button>
@@ -791,10 +809,10 @@
     ];
 
     const VOC_STYLES = {
-      EK: { label: 'EK', title: 'Elite Knight', cls: 'bg-rose-500/20 text-rose-700 dark:text-rose-200 border-rose-500/40' },
-      ED: { label: 'ED', title: 'Elder Druid', cls: 'bg-teal-500/20 text-teal-700 dark:text-teal-200 border-teal-500/40' },
-      MS: { label: 'MS', title: 'Master Sorcerer', cls: 'bg-purple-500/20 text-purple-700 dark:text-purple-200 border-purple-500/40' },
-      RP: { label: 'RP', title: 'Royal Paladin', cls: 'bg-amber-500/20 text-amber-700 dark:text-amber-200 border-amber-500/40' },
+      EK: { label: 'EK', title: 'Elite Knight', cls: 'bg-rose-500/20 text-rose-300 dark:text-rose-200 border-rose-500/40' },
+      ED: { label: 'ED', title: 'Elder Druid', cls: 'bg-teal-500/20 text-teal-300 dark:text-teal-200 border-teal-500/40' },
+      MS: { label: 'MS', title: 'Master Sorcerer', cls: 'bg-purple-500/20 text-purple-300 dark:text-purple-200 border-purple-500/40' },
+      RP: { label: 'RP', title: 'Royal Paladin', cls: 'bg-amber-500/20 text-amber-300 dark:text-amber-200 border-amber-500/40' },
       EM: { label: 'EM', title: 'Exalted Monk', cls: 'bg-[#a855f7]/20 text-[#ff7be5] dark:text-[#f4e6f7] border-[#a855f7]/40' },
     };
 
@@ -1030,7 +1048,7 @@
       const safe = escapeHtml(name);
       const ringUrl = tibiaRingCharUrl(name);
       if (compact) {
-        return `<a href="${ringUrl}" target="_blank" rel="noopener noreferrer" title="Abrir '${safe}' direto no TibiaRing (histórico, level, deaths)" class="shrink-0 inline-flex items-center gap-0.5 rounded border border-amber-400/50 bg-amber-500/15 hover:bg-amber-500/30 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-800 dark:text-amber-300 transition">💍 Ring</a> <a href="https://tibspy.com" target="_blank" rel="noopener noreferrer" data-action="tibspy" data-name="${safe}" title="Abrir https://tibspy.com e copiar '${safe}' para colar (Ctrl+V)" class="shrink-0 inline-flex items-center gap-0.5 rounded border border-violet-400/50 bg-violet-500/15 hover:bg-violet-500/30 px-1.5 py-0.5 text-[9px] font-extrabold text-violet-700 dark:text-violet-300 transition">🕵️ Spy</a>`;
+        return `<a href="${ringUrl}" target="_blank" rel="noopener noreferrer" title="Abrir '${safe}' direto no TibiaRing (histórico, level, deaths)" class="shrink-0 inline-flex items-center gap-0.5 rounded border border-amber-400/50 bg-amber-500/15 hover:bg-amber-500/30 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-300 dark:text-amber-300 transition">💍 Ring</a> <a href="https://tibspy.com" target="_blank" rel="noopener noreferrer" data-action="tibspy" data-name="${safe}" title="Abrir https://tibspy.com e copiar '${safe}' para colar (Ctrl+V)" class="shrink-0 inline-flex items-center gap-0.5 rounded border border-violet-400/50 bg-violet-500/15 hover:bg-violet-500/30 px-1.5 py-0.5 text-[9px] font-extrabold text-violet-300 dark:text-violet-300 transition">🕵️ Spy</a>`;
       }
       return `<a href="${ringUrl}" target="_blank" rel="noopener noreferrer" title="Abrir '${safe}' direto no TibiaRing" class="inline-flex items-center rounded-lg border border-amber-500/50 bg-amber-500 hover:bg-amber-400 text-[#f4e6f7] px-2.5 py-1 text-[11px] font-semibold">💍 TibiaRing ↗</a> <a href="https://tibspy.com" target="_blank" rel="noopener noreferrer" data-action="tibspy" data-name="${safe}" title="Abrir https://tibspy.com e copiar '${safe}' para colar (Ctrl+V)" class="inline-flex items-center rounded-lg border border-violet-500/50 bg-violet-600 hover:bg-violet-500 text-white px-2.5 py-1 text-[11px] font-semibold">🕵️ TibSpy ↗</a>`;
     }
@@ -1041,6 +1059,29 @@
       // Não chama preventDefault(): deixa o navegador abrir https://tibspy.com normalmente!
       copyNameForTibSpy(spyEl.dataset.name || '');
     });
+
+    function tibiaProfileBtnHtml(charName, label = 'Tibia ↗') {
+      const url = `https://www.tibia.com/community/?name=${encodeURIComponent(charName || '')}`;
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer" title="Abrir perfil de ${escapeHtml(charName || '')} no Tibia.com" class="inline-flex items-center justify-center gap-0.5 rounded-md border border-[#a855f7]/45 bg-[#2e0f20] hover:bg-[#a855f7]/25 px-2 py-0.5 text-[10px] font-bold text-[#f4e6f7] hover:text-white transition whitespace-nowrap shrink-0">${label}</a>`;
+    }
+
+    function getFormerNamesFor(charName) {
+      const low = String(charName || '').trim().toLowerCase();
+      if (!low || typeof CHAR_NAME_ALIASES === 'undefined') return [];
+      const out = [];
+      for (const [oldLow, newName] of Object.entries(CHAR_NAME_ALIASES)) {
+        if (String(newName || '').trim().toLowerCase() === low && oldLow !== low) {
+          out.push(oldLow);
+        }
+      }
+      return out;
+    }
+
+    function formerNameBadgeHtml(charName) {
+      const olds = getFormerNamesFor(charName);
+      if (!olds.length) return '';
+      return `<span class="inline-flex items-center rounded border border-amber-500/40 bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-bold text-amber-300 whitespace-nowrap" title="Nome(s) anterior(es): ${escapeHtml(olds.join(', '))}">ex: ${escapeHtml(olds[0])}</span>`;
+    }
 
     function copyExiva(name) {
       const text = `Exiva "${name}"`;
@@ -1442,7 +1483,7 @@
         ? recentTicker.map(d => {
             const isEnemyVictim = d.guild === 'last_choice';
             const pvp = isPvP(d);
-            const nameCls = isEnemyVictim ? 'text-emerald-900' : 'text-rose-900';
+            const nameCls = isEnemyVictim ? 'text-emerald-300' : 'text-rose-300';
             const badge = pvp
               ? (isEnemyVictim
                   ? '<span class="px-1.5 py-0.5 rounded bg-[#a855f7]/25 border border-[#c084fc]/55 text-[#e9d5ff] text-[9px] font-black uppercase tracking-wider">FRAG</span>'
@@ -1626,7 +1667,7 @@
                       ${isPinned ? '★ ' : ''}${escapeHtml(p.name)} <span class="text-[11px] font-normal text-[#b99ab8] dark:text-[#b99ab8]">(${escapeHtml(catText)})</span>
                     </button>
                     ${exivaBadge}
-                    <a href="${tibiaUrl}" target="_blank" rel="noopener noreferrer" title="Abrir perfil em tibia.com" class="shrink-0 text-[10px] text-[#b99ab8] hover:text-[#a855f7] transition">↗</a>
+                    ${tibiaProfileBtnHtml(p.name)} ${formerNameBadgeHtml(p.name)}
                     ${tibSpyBtnHtml(p.name)}
                     <button type="button" data-action="log-exiva" data-id="${p.id}" title="Registrar local do Exiva (T.ex / L.ex)" class="shrink-0 text-[10px] text-[#b99ab8] hover:text-[#a855f7] transition">📍</button>
                     <button type="button" data-action="edit-cat" data-id="${p.id}" title="Reclassificar categoria" class="shrink-0 text-[10px] text-[#b99ab8] hover:text-emerald-400 transition">✎</button>
@@ -1649,7 +1690,7 @@
             </h2>
             <span class="text-xs font-mono-num font-bold">${filtered.length} online</span>
           </div>
-          <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-card overflow-hidden shadow-sm">
+          <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-card overflow-hidden shadow-sm">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
                 <thead>
@@ -1713,7 +1754,7 @@
             <td class="px-3 py-2 whitespace-nowrap">
               <div class="flex items-center gap-1.5">
                 <button type="button" data-action="exiva-name" data-name="${escapeHtml(d.name)}" class="text-xs font-bold hover:underline">${escapeHtml(d.name)}</button>
-                <a href="${tibiaUrl}" target="_blank" rel="noopener noreferrer" title="Abrir perfil em tibia.com" class="text-[10px] text-[#b99ab8] hover:text-[#a855f7]">↗</a>
+                ${tibiaProfileBtnHtml(d.name)} ${formerNameBadgeHtml(d.name)}
                 ${tibSpyBtnHtml(d.name)}
               </div>
             </td>
@@ -1735,7 +1776,7 @@
       }).join('');
 
       return `
-        <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-card overflow-hidden shadow-sm">
+        <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-card overflow-hidden shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-[#240d1d] dark:bg-obs-panel border-b border-[#59203b] dark:border-obs-border">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-extrabold uppercase tracking-wider text-rose-500">☠ Monitoramento de Mortes — Serdebra</span>
@@ -1743,7 +1784,7 @@
               <span class="font-mono-num text-[11px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-500 font-bold">Divergentes: ${allyDeaths}</span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <div class="inline-flex items-center gap-1 rounded-lg border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-card p-0.5">
+              <div class="inline-flex items-center gap-1 rounded-lg border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-card p-0.5">
                 <button type="button" data-death-period="today" class="rounded-md px-2 py-0.5 text-[10px] font-extrabold transition ${period === 'today' ? 'bg-[#190b1a] text-white dark:bg-emerald-500 dark:text-[#f4e6f7]' : 'text-[#b99ab8] hover:bg-[#2e0f20] dark:hover:bg-obs-hover'}">Hoje (${todayCount})</button>
                 <button type="button" data-death-period="24h" class="rounded-md px-2 py-0.5 text-[10px] font-extrabold transition ${period === '24h' ? 'bg-[#190b1a] text-white dark:bg-emerald-500 dark:text-[#f4e6f7]' : 'text-[#b99ab8] hover:bg-[#2e0f20] dark:hover:bg-obs-hover'}">24h (${h24Count})</button>
                 <button type="button" data-death-period="all" class="rounded-md px-2 py-0.5 text-[10px] font-extrabold transition ${period === 'all' ? 'bg-[#190b1a] text-white dark:bg-emerald-500 dark:text-[#f4e6f7]' : 'text-[#b99ab8] hover:bg-[#2e0f20] dark:hover:bg-obs-hover'}">Todas (${state.deaths.length})</button>
@@ -1816,7 +1857,7 @@
               <td class="px-3 py-2">
                 <div class="flex items-center gap-1.5">
                   <button type="button" data-action="exiva-name" data-name="${escapeHtml(p.name)}" class="text-xs font-medium hover:underline text-left">${escapeHtml(p.name)}</button>
-                  <a href="${tibiaUrl}" target="_blank" rel="noopener noreferrer" title="Abrir perfil em tibia.com" class="text-[10px] text-[#b99ab8] hover:text-[#a855f7]">↗</a>
+                  ${tibiaProfileBtnHtml(p.name)} ${formerNameBadgeHtml(p.name)}
                   ${tibSpyBtnHtml(p.name)}
                   <button type="button" data-action="edit-cat" data-id="${p.id}" title="Reclassificar categoria" class="text-[10px] text-[#b99ab8] hover:text-emerald-400">✎</button>
                 </div>
@@ -1827,7 +1868,7 @@
 
       return `
         <div class="space-y-4">
-          <div class="rounded-xl border border-rose-500/30 bg-white dark:bg-obs-card p-3.5 space-y-2.5 shadow-sm">
+          <div class="rounded-xl border border-rose-500/30 bg-[#240d1d] dark:bg-obs-card p-3.5 space-y-2.5 shadow-sm">
             <div class="text-xs font-extrabold uppercase tracking-wider text-rose-500 flex items-center gap-1.5">
               <span>☠</span> Morte Recente (PZ Lock — últimos 15 min)
             </div>
@@ -1840,20 +1881,20 @@
             <div id="pzSearchResult" class="text-xs text-[#b99ab8] dark:text-[#b99ab8]">${state.pzResultHtml || 'Digite um nome e clique em Checar PZ para verificar mortes nos últimos 15 minutos.'}</div>
           </div>
 
-          <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-card overflow-hidden shadow-sm">
+          <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-card overflow-hidden shadow-sm">
             <div class="p-3.5 bg-[#240d1d] dark:bg-obs-panel space-y-2.5 border-b border-[#59203b] dark:border-obs-border">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-xs font-extrabold uppercase tracking-wider">🔍 Busca de Personagens (Online e Offline)</h2>
                 <span class="text-[11px] font-mono-num text-[#b99ab8]">${results.length} resultado(s)</span>
               </div>
               <div class="flex flex-wrap gap-2">
-                <input id="searchQueryInput" type="text" value="${escapeHtml(state.searchQuery)}" placeholder="Buscar nome (ex.: Pelegador, Niviek, Gpgarcez...)" class="flex-1 min-w-[200px] rounded-lg border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-bg px-3 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500">
-                <select id="searchGuildSelect" class="rounded-lg border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-bg px-2.5 py-1.5 text-xs">
+                <input id="searchQueryInput" type="text" value="${escapeHtml(state.searchQuery)}" placeholder="Buscar nome (ex.: Pelegador, Niviek, Gpgarcez...)" class="flex-1 min-w-[200px] rounded-lg border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-bg px-3 py-1.5 text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500">
+                <select id="searchGuildSelect" class="rounded-lg border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-bg px-2.5 py-1.5 text-xs">
                   <option value="all" ${state.searchGuild === 'all' ? 'selected' : ''}>Todas guildas</option>
                   <option value="last_choice" ${state.searchGuild === 'last_choice' ? 'selected' : ''}>Last Choice</option>
                   <option value="divergentes" ${state.searchGuild === 'divergentes' ? 'selected' : ''}>Divergentes</option>
                 </select>
-                <select id="searchStatusSelect" class="rounded-lg border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-bg px-2.5 py-1.5 text-xs">
+                <select id="searchStatusSelect" class="rounded-lg border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-bg px-2.5 py-1.5 text-xs">
                   <option value="all" ${state.searchStatus === 'all' ? 'selected' : ''}>Todos status</option>
                   <option value="online" ${state.searchStatus === 'online' ? 'selected' : ''}>Só online</option>
                   <option value="offline" ${state.searchStatus === 'offline' ? 'selected' : ''}>Só offline</option>
@@ -1997,16 +2038,33 @@
         // Mortes combinadas (prioriza TibiaData se vier preenchida, ou Supabase deaths)
         let mergedDeaths = [];
         if (deaths.length > 0) {
+          const _vLow = String(resolvedName || name || '').trim().toLowerCase();
+          const _detectSelfOnly = (reasonStr, curKind) => {
+            if (curKind !== 'PvP') return curKind || 'PvE';
+            const r = String(reasonStr || '');
+            const m = r.match(/by\s+(.+?)\.?$/i);
+            if (!m) return curKind;
+            const parts = m[1].split(/,\s*|\s+and\s+/i).map(s => s.trim().replace(/\.$/, '')).filter(Boolean);
+            const hasSelf = parts.some(x => x.toLowerCase() === _vLow);
+            if (!hasSelf) return curKind;
+            const others = parts.filter(x => x.toLowerCase() !== _vLow);
+            // Heuristica: em Tibia nomes de criaturas costumam ser 1-2 palavras comuns (ex: Rattila, Cobra Assassin); se só sobrou 1 item após remover self, sinaliza como Auto+Criatura (PvE) apenas se parecer dano proprio+criatura?
+            // Melhor: se não restou nenhum outro player conhecido nas guildas/players, marca como 'PvE' com badge claro.
+            const knownPlayers = new Set((state.players || []).map(pl => String(pl.name || '').toLowerCase()));
+            const otherIsPlayer = others.some(x => knownPlayers.has(x.toLowerCase()));
+            return otherIsPlayer ? 'PvP' : 'PvE';
+          };
           mergedDeaths = deaths.map(d => ({
             ts: new Date(d.killed_at).getTime(),
             level: Number(d.level) || level,
             reason: d.reason || 'Desconhecido',
-            kind: d.kind || 'PvE',
+            kind: _detectSelfOnly(d.reason, d.kind),
           }));
         } else if (tdDeaths.length > 0) {
           mergedDeaths = tdDeaths.map(d => {
             const killers = Array.isArray(d.killers) ? d.killers : [];
-            const isPvP = killers.some(k => k.player === true);
+            const _victimLow = String(resolvedName || name || '').trim().toLowerCase();
+            const isPvP = killers.some(k => k && k.player === true && String(k.name || '').trim().toLowerCase() !== _victimLow);
             return {
               ts: new Date(d.time).getTime(),
               level: Number(d.level) || level,
@@ -2085,12 +2143,12 @@
       let bodyHtml = '';
 
       if (state.profileLoading) {
-        bodyHtml = `<div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-card p-8 text-center text-xs text-[#b99ab8]">Buscando informações de <strong>${escapeHtml(state.profileQuery)}</strong>...</div>`;
+        bodyHtml = `<div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-card p-8 text-center text-xs text-[#b99ab8]">Buscando informações de <strong>${escapeHtml(state.profileQuery)}</strong>...</div>`;
       } else if (state.profileError) {
         bodyHtml = `<div class="rounded-xl border border-rose-500/35 bg-rose-500/10 p-4 text-xs text-rose-600 dark:text-rose-300">${escapeHtml(state.profileError)}</div>`;
       } else if (!p) {
         bodyHtml = `
-          <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-card p-5 space-y-3 text-xs text-[#b99ab8] dark:text-[#b99ab8]">
+          <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-card p-5 space-y-3 text-xs text-[#b99ab8] dark:text-[#b99ab8]">
             <div>Digite o nome de qualquer personagem acima para ver <strong>tempo online (7d/30d)</strong>, <strong>mortes PvP vs PvE</strong>, <strong>XP estimada/mês</strong>, <strong>previsão de level</strong> e links diretos para <strong>Tibia.com</strong> e <strong>GuildStats</strong>.</div>
             <div class="flex flex-wrap gap-1.5">
               ${quickSuggestions.map(q => `<button type="button" data-action="quick-profile" data-name="${escapeHtml(q.name)}" class="rounded-full border border-[#59203b] dark:border-obs-border px-2.5 py-1 text-[11px] font-semibold hover:bg-[#2e0f20] dark:hover:bg-obs-hover transition">${escapeHtml(q.name)}</button>`).join('')}
@@ -2122,7 +2180,7 @@
             `).join('');
 
         bodyHtml = `
-          <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-card p-4 space-y-4 shadow-sm">
+          <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-card p-4 space-y-4 shadow-sm">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -2170,18 +2228,18 @@
               <div class="flex flex-wrap items-end gap-2 text-xs">
                 <label class="space-y-0.5">
                   <span class="text-[10px] text-[#b99ab8] dark:text-[#b99ab8]">Level alvo</span>
-                  <input id="predictLevelInput" type="number" min="${p.level + 1}" value="${escapeHtml(state.profilePredictLevel)}" class="w-28 rounded-md border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-bg px-2 py-1 font-mono-num">
+                  <input id="predictLevelInput" type="number" min="${p.level + 1}" value="${escapeHtml(state.profilePredictLevel)}" class="w-28 rounded-md border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-bg px-2 py-1 font-mono-num">
                 </label>
                 <label class="space-y-0.5">
                   <span class="text-[10px] text-[#b99ab8] dark:text-[#b99ab8]">XP média por dia</span>
-                  <input id="predictAvgExpInput" type="number" min="0" placeholder="ex.: 11651942" value="${escapeHtml(state.profileAvgExp)}" class="w-40 rounded-md border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-bg px-2 py-1 font-mono-num">
+                  <input id="predictAvgExpInput" type="number" min="0" placeholder="ex.: 11651942" value="${escapeHtml(state.profileAvgExp)}" class="w-40 rounded-md border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-bg px-2 py-1 font-mono-num">
                 </label>
               </div>
               <div id="predictResult" class="text-xs text-[#b99ab8] dark:text-[#f4e6f7]">${calcPredictionHtml(p.level, state.profilePredictLevel, state.profileAvgExp)}</div>
             </div>
           </div>
 
-          <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-card overflow-hidden shadow-sm">
+          <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-card overflow-hidden shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-[#240d1d] dark:bg-obs-panel">
               <div class="text-xs font-extrabold uppercase tracking-wider text-rose-500">Histórico de Mortes (${filteredDeaths.length})</div>
               <div class="flex items-center gap-1">
@@ -2195,7 +2253,7 @@
 
       return `
         <div class="space-y-4">
-          <div class="rounded-xl border border-[#a855f7]/30 bg-white dark:bg-obs-card p-3.5 space-y-2.5 shadow-sm">
+          <div class="rounded-xl border border-[#a855f7]/30 bg-[#240d1d] dark:bg-obs-card p-3.5 space-y-2.5 shadow-sm">
             <div class="text-xs font-extrabold uppercase tracking-wider text-[#ff7be5]">📊 Busca Avançada de Personagem (Online, Mortes, XP & Previsão)</div>
             <form id="profileSearchForm" class="flex flex-wrap gap-2">
               <input id="profileSearchInput" type="text" value="${escapeHtml(state.profileQuery)}" placeholder="Nome exato ou parcial do personagem (ex.: Mageerushxd, Niviek Bala Fria...)" class="flex-1 min-w-[220px] rounded-lg border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-bg px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-[#a855f7]">
@@ -2375,7 +2433,7 @@
           multText,
           donePct,
           html: `
-            <div class="rounded-2xl border-2 border-amber-300 bg-amber-50 p-5 text-sm text-amber-950 shadow-sm">
+            <div class="rounded-2xl border-2 border-amber-300 bg-amber-500/15 p-5 text-sm text-amber-300 shadow-sm">
               <strong>Ajuste os valores para ver o cálculo:</strong> informe um <strong>Skill desejado</strong> maior que o <strong>Skill atual (${curLvl})</strong>.
             </div>
           `
@@ -2396,8 +2454,8 @@
       ];
       const chargePill = [
         'bg-[#a855f7] text-[#f4e6f7] border-[#a855f7]/50',
-        'bg-violet-100 text-violet-900 border-violet-300',
-        'bg-amber-100 text-amber-900 border-amber-300',
+        'bg-violet-500/15 text-violet-300 border-violet-300',
+        'bg-amber-500/15 text-amber-300 border-amber-300',
       ];
 
       const rowsHtml = EX_WEAPONS.map((w, idx) => {
@@ -2414,11 +2472,11 @@
         const tcCheaper = tcPrice > 0 && tcInGold < goldCost;
         const cheaperBadge = (buy > 0 && tcPrice > 0)
           ? (tcCheaper
-              ? `<span class="rounded-full bg-amber-100 border border-amber-400 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-900">⭐ Mais barato: TC</span>`
-              : `<span class="rounded-full bg-emerald-100 border border-emerald-400 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-900">⭐ Mais barato: Gold</span>`)
+              ? `<span class="rounded-full bg-amber-500/15 border border-amber-400 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-300">⭐ Mais barato: TC</span>`
+              : `<span class="rounded-full bg-emerald-500/15 border border-emerald-400 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-300">⭐ Mais barato: Gold</span>`)
           : '';
         return `
-          <div class="rounded-2xl border border-[#59203b] border-t-4 ${accentTop[idx] || 'border-t-slate-400'} bg-white shadow-md p-4 space-y-3 text-[#f4e6f7]">
+          <div class="rounded-2xl border border-[#59203b] border-t-4 ${accentTop[idx] || 'border-t-slate-400'} bg-[#240d1d] shadow-md p-4 space-y-3 text-[#f4e6f7]">
             <div class="flex items-center justify-between gap-2">
               <div class="font-extrabold text-base text-[#f4e6f7]">${w.name}</div>
               <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-mono-num font-bold ${chargePill[idx] || 'bg-[#2e0f20] text-[#b99ab8] border-[#59203b]'}">${w.charges.toLocaleString('pt-BR')} cargas</span>
@@ -2435,15 +2493,15 @@
                 <div class="mt-0.5 font-mono-num font-extrabold text-sm leading-snug text-[#f4e6f7] break-words">${exFormatTime(timeSec)}</div>
                 <div class="text-[11px] text-[#ff7be5]">2s por carga</div>
               </div>
-              <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5 min-w-0">
-                <div class="text-[10px] text-emerald-800 uppercase font-extrabold tracking-wide">Gold (NPC)</div>
-                <div class="mt-0.5 font-mono-num font-extrabold text-sm leading-snug text-emerald-900 break-words">${exFormatGold(goldCost)}</div>
-                <div class="text-[11px] text-emerald-700 font-mono-num">${exFormatGold(w.gp)} / un</div>
+              <div class="rounded-xl bg-emerald-500/15 border border-emerald-200 p-2.5 min-w-0">
+                <div class="text-[10px] text-emerald-300 uppercase font-extrabold tracking-wide">Gold (NPC)</div>
+                <div class="mt-0.5 font-mono-num font-extrabold text-sm leading-snug text-emerald-300 break-words">${exFormatGold(goldCost)}</div>
+                <div class="text-[11px] text-emerald-300 font-mono-num">${exFormatGold(w.gp)} / un</div>
               </div>
-              <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5 min-w-0">
-                <div class="text-[10px] text-amber-800 uppercase font-extrabold tracking-wide">Store (TC)</div>
-                <div class="mt-0.5 font-mono-num font-extrabold text-sm leading-snug text-amber-900 break-words">${tcCost.toLocaleString('pt-BR')} TC</div>
-                <div class="text-[11px] text-amber-700 font-mono-num">${w.tc} TC / un${tcPrice > 0 ? ' ≈ ' + exFormatGold(tcInGold) : ''}</div>
+              <div class="rounded-xl bg-amber-500/15 border border-amber-200 p-2.5 min-w-0">
+                <div class="text-[10px] text-amber-300 uppercase font-extrabold tracking-wide">Store (TC)</div>
+                <div class="mt-0.5 font-mono-num font-extrabold text-sm leading-snug text-amber-300 break-words">${tcCost.toLocaleString('pt-BR')} TC</div>
+                <div class="text-[11px] text-amber-300 font-mono-num">${w.tc} TC / un${tcPrice > 0 ? ' ≈ ' + exFormatGold(tcInGold) : ''}</div>
               </div>
             </div>
 
@@ -2460,12 +2518,12 @@
         donePct,
         html: `
           <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#59203b] bg-white px-4 py-3 text-xs sm:text-sm text-[#b99ab8] shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#59203b] bg-[#240d1d] px-4 py-3 text-xs sm:text-sm text-[#b99ab8] shadow-sm">
               <span>
                 <strong class="text-[#f4e6f7]">${vocCfg.label}</strong> · ${cfg.label}
                 <strong class="font-mono-num text-[#f4e6f7]">${curLvl}</strong>
                 (${pctLeft.toString().replace('.', ',')}% restante)
-                → <strong class="font-mono-num text-emerald-700">${tgtLvl}</strong>
+                → <strong class="font-mono-num text-emerald-300">${tgtLvl}</strong>
               </span>
               <span class="font-mono-num text-[#b99ab8]">
                 Total: <strong class="text-[#f4e6f7]">${Math.ceil(totalChargesExact).toLocaleString('pt-BR')} cargas</strong>
@@ -2500,7 +2558,7 @@
         btn.className = `rounded-xl border-2 px-3 py-2 text-xs font-extrabold transition ${
           active
             ? 'border-[#59203b] bg-[#190b1a] text-white shadow-sm'
-            : 'border-[#59203b] bg-white text-[#b99ab8] hover:bg-[#2e0f20]'
+            : 'border-[#59203b] bg-[#240d1d] text-[#b99ab8] hover:bg-[#2e0f20]'
         }`;
       });
       document.querySelectorAll('[data-ex-skill]').forEach(btn => {
@@ -2508,7 +2566,7 @@
         btn.className = `rounded-xl border-2 px-3 py-2 text-xs font-extrabold transition ${
           active
             ? 'border-amber-500 bg-amber-500 text-[#f4e6f7] shadow-sm'
-            : 'border-[#59203b] bg-white text-[#b99ab8] hover:bg-[#2e0f20]'
+            : 'border-[#59203b] bg-[#240d1d] text-[#b99ab8] hover:bg-[#2e0f20]'
         }`;
       });
     }
@@ -2523,7 +2581,7 @@
 
       return `
         <div class="space-y-4">
-          <div class="rounded-3xl border-2 border-[#59203b] bg-gradient-to-br from-white via-slate-50 to-amber-50/60 text-[#f4e6f7] shadow-xl p-5 sm:p-6 space-y-5">
+          <div class="rounded-3xl border-2 border-[#59203b] bg-gradient-to-br from-[#190b1a] via-[#240d1d] to-[#2e0f20] text-[#f4e6f7] shadow-xl p-5 sm:p-6 space-y-5">
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 class="text-xl font-extrabold tracking-tight text-[#f4e6f7]">
@@ -2534,7 +2592,7 @@
                   Visual claro, números grandes e salvamento automático — nada reseta enquanto você edita.
                 </p>
               </div>
-              <div id="exMultBadge" class="rounded-full border border-amber-400 bg-amber-100 px-3.5 py-1.5 text-xs font-mono-num text-amber-950 shadow-sm">
+              <div id="exMultBadge" class="rounded-full border border-amber-400 bg-amber-500/15 px-3.5 py-1.5 text-xs font-mono-num text-amber-300 shadow-sm">
                 ${res.multText}
               </div>
             </div>
@@ -2547,7 +2605,7 @@
                     <button type="button" data-ex-voc="${k}" class="rounded-xl border-2 px-3 py-2 text-xs font-extrabold transition ${
                       state.exVoc === k
                         ? 'border-[#59203b] bg-[#190b1a] text-white shadow-sm'
-                        : 'border-[#59203b] bg-white text-[#b99ab8] hover:bg-[#2e0f20]'
+                        : 'border-[#59203b] bg-[#240d1d] text-[#b99ab8] hover:bg-[#2e0f20]'
                     }">${v.label}</button>
                   `).join('')}
                 </div>
@@ -2560,7 +2618,7 @@
                     <button type="button" data-ex-skill="${k}" class="rounded-xl border-2 px-3 py-2 text-xs font-extrabold transition ${
                       state.exSkill === k
                         ? 'border-amber-500 bg-amber-500 text-[#f4e6f7] shadow-sm'
-                        : 'border-[#59203b] bg-white text-[#b99ab8] hover:bg-[#2e0f20]'
+                        : 'border-[#59203b] bg-[#240d1d] text-[#b99ab8] hover:bg-[#2e0f20]'
                     }">${v.label}</button>
                   `).join('')}
                 </div>
@@ -2568,22 +2626,22 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div class="rounded-2xl border-2 border-[#59203b] bg-white p-4 shadow-sm space-y-2.5">
+              <div class="rounded-2xl border-2 border-[#59203b] bg-[#240d1d] p-4 shadow-sm space-y-2.5">
                 <label for="exCurInput" class="block text-[11px] font-extrabold uppercase tracking-wide text-[#b99ab8]">Skill atual</label>
                 <div class="flex items-center gap-2">
-                  <button type="button" data-ex-step="cur:-1" class="shrink-0 rounded-xl border-2 border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 w-8 h-10 text-sm font-extrabold transition">−</button>
-                  <input id="exCurInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" value="${escapeHtml(curStr)}" placeholder="100" class="w-full min-w-0 rounded-xl border-2 border-[#59203b] bg-[#240d1d] focus:bg-white text-[#f4e6f7] placeholder:text-[#b99ab8] px-2 py-1.5 text-center text-lg font-mono-num font-extrabold focus:outline-none focus:border-[#a855f7]/50 focus:ring-2 focus:ring-sky-200">
-                  <button type="button" data-ex-step="cur:1" class="shrink-0 rounded-xl border-2 border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 w-8 h-10 text-sm font-extrabold transition">+</button>
+                  <button type="button" data-ex-step="cur:-1" class="shrink-0 rounded-xl border-2 border-rose-200 bg-rose-500/15 hover:bg-rose-500/15 text-rose-300 w-8 h-10 text-sm font-extrabold transition">−</button>
+                  <input id="exCurInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" value="${escapeHtml(curStr)}" placeholder="100" class="w-full min-w-0 rounded-xl border-2 border-[#59203b] bg-[#240d1d] focus:bg-[#240d1d] text-[#f4e6f7] placeholder:text-[#b99ab8] px-2 py-1.5 text-center text-lg font-mono-num font-extrabold focus:outline-none focus:border-[#a855f7]/50 focus:ring-2 focus:ring-sky-200">
+                  <button type="button" data-ex-step="cur:1" class="shrink-0 rounded-xl border-2 border-emerald-200 bg-emerald-500/15 hover:bg-emerald-500/15 text-emerald-300 w-8 h-10 text-sm font-extrabold transition">+</button>
                 </div>
               </div>
 
-              <div class="rounded-2xl border-2 border-[#59203b] bg-white p-4 shadow-sm space-y-2.5">
+              <div class="rounded-2xl border-2 border-[#59203b] bg-[#240d1d] p-4 shadow-sm space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <label for="exPctInput" class="block text-[11px] font-extrabold uppercase tracking-wide text-[#b99ab8]">% p/ próximo</label>
                   <span id="exProgressText" class="text-[11px] font-mono-num font-bold text-[#ff7be5]">${res.donePct.toFixed(1).replace('.', ',')}% concluído</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <input id="exPctInput" type="text" inputmode="decimal" maxlength="6" autocomplete="off" value="${escapeHtml(pctStr)}" placeholder="100" class="w-full min-w-0 rounded-xl border-2 border-[#59203b] bg-[#240d1d] focus:bg-white text-[#f4e6f7] placeholder:text-[#b99ab8] px-2 py-1.5 text-center text-lg font-mono-num font-extrabold focus:outline-none focus:border-[#a855f7]/50 focus:ring-2 focus:ring-sky-200">
+                  <input id="exPctInput" type="text" inputmode="decimal" maxlength="6" autocomplete="off" value="${escapeHtml(pctStr)}" placeholder="100" class="w-full min-w-0 rounded-xl border-2 border-[#59203b] bg-[#240d1d] focus:bg-[#240d1d] text-[#f4e6f7] placeholder:text-[#b99ab8] px-2 py-1.5 text-center text-lg font-mono-num font-extrabold focus:outline-none focus:border-[#a855f7]/50 focus:ring-2 focus:ring-sky-200">
                   <button type="button" id="exPctFullBtn" class="shrink-0 rounded-xl border-2 border-[#59203b] bg-[#2e0f20] hover:bg-[#3d152a] text-[#b99ab8] px-2 h-10 text-[11px] font-extrabold transition">100%</button>
                 </div>
                 <div class="h-2 w-full rounded-full bg-[#2e0f20] overflow-hidden">
@@ -2591,18 +2649,18 @@
                 </div>
               </div>
 
-              <div class="rounded-2xl border-2 border-[#59203b] bg-white p-4 shadow-sm space-y-2.5">
+              <div class="rounded-2xl border-2 border-[#59203b] bg-[#240d1d] p-4 shadow-sm space-y-2.5">
                 <label for="exTgtInput" class="block text-[11px] font-extrabold uppercase tracking-wide text-[#b99ab8]">Skill desejado</label>
                 <div class="flex items-center gap-1.5">
-                  <button type="button" data-ex-step="tgt:-1" class="shrink-0 rounded-xl border-2 border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 w-8 h-10 text-sm font-extrabold transition">−</button>
-                  <input id="exTgtInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" value="${escapeHtml(tgtStr)}" placeholder="110" class="w-full min-w-0 rounded-xl border-2 border-[#59203b] bg-[#240d1d] focus:bg-white text-[#f4e6f7] placeholder:text-[#b99ab8] px-2 py-1.5 text-center text-lg font-mono-num font-extrabold focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200">
-                  <button type="button" data-ex-step="tgt:1" class="shrink-0 rounded-xl border-2 border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 w-8 h-10 text-sm font-extrabold transition">+</button>
-                  <button type="button" data-ex-step="tgt:5" class="shrink-0 rounded-xl border-2 border-emerald-300 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 px-2 h-10 text-[11px] font-extrabold transition">+5</button>
+                  <button type="button" data-ex-step="tgt:-1" class="shrink-0 rounded-xl border-2 border-rose-200 bg-rose-500/15 hover:bg-rose-500/15 text-rose-300 w-8 h-10 text-sm font-extrabold transition">−</button>
+                  <input id="exTgtInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" value="${escapeHtml(tgtStr)}" placeholder="110" class="w-full min-w-0 rounded-xl border-2 border-[#59203b] bg-[#240d1d] focus:bg-[#240d1d] text-[#f4e6f7] placeholder:text-[#b99ab8] px-2 py-1.5 text-center text-lg font-mono-num font-extrabold focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200">
+                  <button type="button" data-ex-step="tgt:1" class="shrink-0 rounded-xl border-2 border-emerald-200 bg-emerald-500/15 hover:bg-emerald-500/15 text-emerald-300 w-8 h-10 text-sm font-extrabold transition">+</button>
+                  <button type="button" data-ex-step="tgt:5" class="shrink-0 rounded-xl border-2 border-emerald-300 bg-emerald-500/15 hover:bg-emerald-500/15 text-emerald-300 px-2 h-10 text-[11px] font-extrabold transition">+5</button>
                 </div>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 rounded-2xl border border-[#59203b] bg-white p-3.5 shadow-sm text-xs text-[#b99ab8]">
+            <div class="flex flex-wrap items-center gap-3 rounded-2xl border border-[#59203b] bg-[#240d1d] p-3.5 shadow-sm text-xs text-[#b99ab8]">
               <div class="flex items-center gap-2">
                 <label for="exLoyaltyInput" class="font-extrabold text-[#b99ab8]">Loyalty:</label>
                 <select id="exLoyaltyInput" class="rounded-lg border-2 border-[#59203b] bg-[#240d1d] text-[#f4e6f7] px-2.5 py-1.5 font-mono-num font-extrabold focus:outline-none focus:border-amber-500">
@@ -2623,7 +2681,7 @@
               <div class="flex items-center gap-1.5 sm:ml-auto">
                 <label for="exTcPriceInput" class="font-extrabold text-[#b99ab8]">TC (gp):</label>
                 <button type="button" data-ex-step="tc:-1000" class="rounded-lg border border-[#59203b] bg-[#2e0f20] hover:bg-[#3d152a] text-[#b99ab8] px-2.5 py-1.5 text-xs font-mono-num font-extrabold">-1k</button>
-                <input id="exTcPriceInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="off" value="${escapeHtml(tcStr)}" placeholder="40000" class="w-28 rounded-lg border-2 border-[#59203b] bg-[#240d1d] focus:bg-white text-[#f4e6f7] px-2.5 py-1.5 text-center text-sm font-mono-num font-extrabold focus:outline-none focus:border-amber-500">
+                <input id="exTcPriceInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="off" value="${escapeHtml(tcStr)}" placeholder="40000" class="w-28 rounded-lg border-2 border-[#59203b] bg-[#240d1d] focus:bg-[#240d1d] text-[#f4e6f7] px-2.5 py-1.5 text-center text-sm font-mono-num font-extrabold focus:outline-none focus:border-amber-500">
                 <button type="button" data-ex-step="tc:1000" class="rounded-lg border border-[#59203b] bg-[#2e0f20] hover:bg-[#3d152a] text-[#b99ab8] px-2.5 py-1.5 text-xs font-mono-num font-extrabold">+1k</button>
               </div>
             </div>
@@ -2754,8 +2812,8 @@
       }
       return `
         <div class="rounded-xl border-2 px-4 py-3 text-sm ${canShare
-          ? 'border-emerald-400 bg-emerald-50 text-emerald-900 dark:bg-emerald-500/20 dark:border-emerald-400/70 dark:text-emerald-100'
-          : 'border-rose-400 bg-rose-50 text-rose-900 dark:bg-rose-500/20 dark:border-rose-400/70 dark:text-rose-100'}">
+          ? 'border-emerald-400 bg-emerald-500/15 text-emerald-300 dark:bg-emerald-500/20 dark:border-emerald-400/70 dark:text-emerald-100'
+          : 'border-rose-400 bg-rose-500/15 text-rose-300 dark:bg-rose-500/20 dark:border-rose-400/70 dark:text-rose-100'}">
           <strong>${canShare ? '✅ Podem sharear XP!' : '❌ Não shareiam XP'}</strong> — ${detail}
         </div>
       `;
@@ -2782,7 +2840,7 @@
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0 font-mono-num">
                   <span class="font-bold text-[#f4e6f7] dark:text-[#f4e6f7]">Lvl ${Number(p.level || 0).toLocaleString('pt-BR')}</span>
-                  <button type="button" data-action="share-pick-friend" data-level="${p.level}" class="rounded border border-emerald-500/50 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-200 px-1.5 py-0.5 text-[10px] font-bold">Testar</button>
+                  <button type="button" data-action="share-pick-friend" data-level="${p.level}" class="rounded border border-emerald-500/50 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 dark:text-emerald-200 px-1.5 py-0.5 text-[10px] font-bold">Testar</button>
                   ${tibSpyBtnHtml(p.name)}
                   <button type="button" data-action="exiva-name" data-name="${escapeHtml(p.name)}" class="rounded border border-[#a855f7]/50 bg-[#a855f7]/15 hover:bg-[#a855f7]/25 text-[#ff7be5] dark:text-[#f4e6f7] px-1.5 py-0.5 text-[10px] font-bold">Exiva</button>
                 </div>
@@ -2830,7 +2888,7 @@
 
       return `
         <div class="space-y-4">
-          <div class="rounded-2xl border-2 border-[#59203b] dark:border-[#59203b] bg-white dark:bg-[#22304a] shadow-md p-5 space-y-5">
+          <div class="rounded-2xl border-2 border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#22304a] shadow-md p-5 space-y-5">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 class="text-lg font-extrabold text-[#f4e6f7] dark:text-[#f4e6f7]">🤝 Calculadora de Share XP (PT)</h2>
@@ -2840,22 +2898,22 @@
                     : `Digite seu level no campo abaixo para calcular a faixa oficial de Share XP (regra 2/3 e 3/2).`}
                 </p>
               </div>
-              <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-200">Cálculo ao vivo</span>
+              <span class="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-300 dark:text-emerald-200">Cálculo ao vivo</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div class="rounded-xl border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#240d1d] p-3.5 space-y-2.5">
                 <label for="shareMyLevelInput" class="block text-xs font-bold uppercase tracking-wide text-[#b99ab8] dark:text-[#f4e6f7]">Seu Level</label>
                 <div class="flex items-center gap-2">
-                  <input id="shareMyLevelInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="${escapeHtml(myRaw)}" placeholder="Ex.: 500" class="w-full rounded-lg border-2 border-[#59203b] dark:border-[#59203b] bg-white dark:bg-[#190b1a] text-[#f4e6f7] dark:text-[#f4e6f7] placeholder:text-[#b99ab8] px-3.5 py-2.5 text-2xl font-mono-num font-extrabold focus:outline-none focus:border-[#a855f7]/50 focus:ring-2 focus:ring-[#a855f7]/30">
-                  <button type="button" id="shareMyClearBtn" class="shrink-0 rounded-lg border border-[#59203b] dark:border-[#59203b] bg-white dark:bg-[#2e0f20] hover:bg-[#2e0f20] dark:hover:bg-[#3d152a] text-[#b99ab8] dark:text-[#f4e6f7] px-3 py-2.5 text-xs font-bold transition">Limpar</button>
+                  <input id="shareMyLevelInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="${escapeHtml(myRaw)}" placeholder="Ex.: 500" class="w-full rounded-lg border-2 border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#190b1a] text-[#f4e6f7] dark:text-[#f4e6f7] placeholder:text-[#b99ab8] px-3.5 py-2.5 text-2xl font-mono-num font-extrabold focus:outline-none focus:border-[#a855f7]/50 focus:ring-2 focus:ring-[#a855f7]/30">
+                  <button type="button" id="shareMyClearBtn" class="shrink-0 rounded-lg border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#2e0f20] hover:bg-[#2e0f20] dark:hover:bg-[#3d152a] text-[#b99ab8] dark:text-[#f4e6f7] px-3 py-2.5 text-xs font-bold transition">Limpar</button>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                   ${[-100, -10, -1, 1, 10, 100].map(d => `
                     <button type="button" data-share-step="${d}" class="rounded-md border px-2.5 py-1 text-[11px] font-mono-num font-bold transition ${
                       d < 0
-                        ? 'border-rose-400/50 bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-200'
-                        : 'border-emerald-400/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-200'
+                        ? 'border-rose-400/50 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 dark:text-rose-200'
+                        : 'border-emerald-400/50 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 dark:text-emerald-200'
                     }">${d > 0 ? '+' + d : d}</button>
                   `).join('')}
                 </div>
@@ -2864,28 +2922,28 @@
               <div class="rounded-xl border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#240d1d] p-3.5 space-y-2.5">
                 <label for="shareFriendLevelInput" class="block text-xs font-bold uppercase tracking-wide text-[#b99ab8] dark:text-[#f4e6f7]">Level do amigo (opcional)</label>
                 <div class="flex items-center gap-2">
-                  <input id="shareFriendLevelInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="${escapeHtml(friendRaw)}" placeholder="Ex.: 650" class="w-full rounded-lg border-2 border-[#59203b] dark:border-[#59203b] bg-white dark:bg-[#190b1a] text-[#f4e6f7] dark:text-[#f4e6f7] placeholder:text-[#b99ab8] px-3.5 py-2.5 text-2xl font-mono-num font-extrabold focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30">
-                  <button type="button" id="shareFriendClearBtn" class="shrink-0 rounded-lg border border-[#59203b] dark:border-[#59203b] bg-white dark:bg-[#2e0f20] hover:bg-[#2e0f20] dark:hover:bg-[#3d152a] text-[#b99ab8] dark:text-[#f4e6f7] px-3 py-2.5 text-xs font-bold transition">Limpar</button>
+                  <input id="shareFriendLevelInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="${escapeHtml(friendRaw)}" placeholder="Ex.: 650" class="w-full rounded-lg border-2 border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#190b1a] text-[#f4e6f7] dark:text-[#f4e6f7] placeholder:text-[#b99ab8] px-3.5 py-2.5 text-2xl font-mono-num font-extrabold focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30">
+                  <button type="button" id="shareFriendClearBtn" class="shrink-0 rounded-lg border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#2e0f20] hover:bg-[#2e0f20] dark:hover:bg-[#3d152a] text-[#b99ab8] dark:text-[#f4e6f7] px-3 py-2.5 text-xs font-bold transition">Limpar</button>
                 </div>
                 <p class="text-[11px] text-[#b99ab8] dark:text-[#f4e6f7]">Digite o número direto (sem precisar clicar em calcular) ou clique em <strong>Testar</strong> em um aliado abaixo.</p>
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-              <div class="rounded-xl border-2 border-rose-400/70 bg-rose-50 dark:bg-rose-500/15 p-4">
-                <div class="text-[11px] font-extrabold uppercase tracking-wide text-rose-700 dark:text-rose-200">Level Mínimo</div>
+              <div class="rounded-xl border-2 border-rose-400/70 bg-rose-500/15 dark:bg-rose-500/15 p-4">
+                <div class="text-[11px] font-extrabold uppercase tracking-wide text-rose-300 dark:text-rose-200">Level Mínimo</div>
                 <div id="shareMinLvlVal" class="mt-1 text-3xl font-mono-num font-extrabold text-[#f4e6f7] dark:text-[#f4e6f7]">${calc.valid ? calc.minLvl.toLocaleString('pt-BR') : '—'}</div>
-                <div id="shareMinDiffVal" class="mt-0.5 text-xs font-mono-num font-semibold text-rose-700 dark:text-rose-200/90">${calc.valid ? `-${calc.diffDown.toLocaleString('pt-BR')} lvls` : 'aguardando level'}</div>
+                <div id="shareMinDiffVal" class="mt-0.5 text-xs font-mono-num font-semibold text-rose-300 dark:text-rose-200/90">${calc.valid ? `-${calc.diffDown.toLocaleString('pt-BR')} lvls` : 'aguardando level'}</div>
               </div>
               <div class="rounded-xl border-2 border-[#ff7be5]/70 bg-[#240d1d] dark:bg-[#a855f7]/15 p-4">
                 <div class="text-[11px] font-extrabold uppercase tracking-wide text-[#ff7be5] dark:text-[#f4e6f7]">Seu Level</div>
                 <div id="shareCurLvlVal" class="mt-1 text-3xl font-mono-num font-extrabold text-[#f4e6f7] dark:text-[#f4e6f7]">${calc.valid ? calc.lvl.toLocaleString('pt-BR') : '—'}</div>
                 <div class="mt-0.5 text-xs font-semibold text-[#ff7be5] dark:text-[#f4e6f7]/90">Base</div>
               </div>
-              <div class="rounded-xl border-2 border-emerald-400/70 bg-emerald-50 dark:bg-emerald-500/15 p-4">
-                <div class="text-[11px] font-extrabold uppercase tracking-wide text-emerald-700 dark:text-emerald-200">Level Máximo</div>
+              <div class="rounded-xl border-2 border-emerald-400/70 bg-emerald-500/15 dark:bg-emerald-500/15 p-4">
+                <div class="text-[11px] font-extrabold uppercase tracking-wide text-emerald-300 dark:text-emerald-200">Level Máximo</div>
                 <div id="shareMaxLvlVal" class="mt-1 text-3xl font-mono-num font-extrabold text-[#f4e6f7] dark:text-[#f4e6f7]">${calc.valid ? calc.maxLvl.toLocaleString('pt-BR') : '—'}</div>
-                <div id="shareMaxDiffVal" class="mt-0.5 text-xs font-mono-num font-semibold text-emerald-700 dark:text-emerald-200/90">${calc.valid ? `+${calc.diffUp.toLocaleString('pt-BR')} lvls` : 'aguardando level'}</div>
+                <div id="shareMaxDiffVal" class="mt-0.5 text-xs font-mono-num font-semibold text-emerald-300 dark:text-emerald-200/90">${calc.valid ? `+${calc.diffUp.toLocaleString('pt-BR')} lvls` : 'aguardando level'}</div>
               </div>
             </div>
 
@@ -2893,7 +2951,7 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="rounded-2xl border border-[#59203b] dark:border-[#59203b] bg-white dark:bg-[#1a2438] overflow-hidden shadow-sm">
+            <div class="rounded-2xl border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#1a2438] overflow-hidden shadow-sm">
               <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#240d1d]">
                 <div class="text-xs font-bold text-[#f4e6f7] dark:text-[#f4e6f7]">👥 Divergentes na sua faixa <span id="shareAlliesCount">(${allies.count})</span></div>
                 <label class="inline-flex items-center gap-1.5 text-xs font-medium text-[#b99ab8] dark:text-[#f4e6f7] cursor-pointer">
@@ -2904,13 +2962,13 @@
               <div id="shareAlliesBody">${allies.bodyHtml}</div>
             </div>
 
-            <div class="rounded-2xl border border-[#59203b] dark:border-[#59203b] bg-white dark:bg-[#1a2438] p-4 space-y-3 text-xs shadow-sm">
+            <div class="rounded-2xl border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#1a2438] p-4 space-y-3 text-xs shadow-sm">
               <div class="font-bold text-[#f4e6f7] dark:text-[#f4e6f7]">📈 Bônus de XP em PT (Shared Experience)</div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div class="rounded-lg bg-[#2e0f20] dark:bg-[#240d1d] border border-[#59203b] dark:border-[#59203b] p-2.5 flex justify-between text-[#b99ab8] dark:text-[#f4e6f7]"><span>1 vocação</span><strong class="font-mono-num text-[#f4e6f7] dark:text-[#f4e6f7]">+20%</strong></div>
                 <div class="rounded-lg bg-[#2e0f20] dark:bg-[#240d1d] border border-[#59203b] dark:border-[#59203b] p-2.5 flex justify-between text-[#b99ab8] dark:text-[#f4e6f7]"><span>2 vocações</span><strong class="font-mono-num text-[#ff7be5] dark:text-[#ff7be5]">+35%</strong></div>
-                <div class="rounded-lg bg-[#2e0f20] dark:bg-[#240d1d] border border-[#59203b] dark:border-[#59203b] p-2.5 flex justify-between text-[#b99ab8] dark:text-[#f4e6f7]"><span>3 vocações</span><strong class="font-mono-num text-amber-700 dark:text-amber-300">+70%</strong></div>
-                <div class="rounded-lg bg-[#2e0f20] dark:bg-[#240d1d] border border-[#59203b] dark:border-[#59203b] p-2.5 flex justify-between text-[#b99ab8] dark:text-[#f4e6f7]"><span>4+ vocações</span><strong class="font-mono-num text-emerald-700 dark:text-emerald-300">+100%</strong></div>
+                <div class="rounded-lg bg-[#2e0f20] dark:bg-[#240d1d] border border-[#59203b] dark:border-[#59203b] p-2.5 flex justify-between text-[#b99ab8] dark:text-[#f4e6f7]"><span>3 vocações</span><strong class="font-mono-num text-amber-300 dark:text-amber-300">+70%</strong></div>
+                <div class="rounded-lg bg-[#2e0f20] dark:bg-[#240d1d] border border-[#59203b] dark:border-[#59203b] p-2.5 flex justify-between text-[#b99ab8] dark:text-[#f4e6f7]"><span>4+ vocações</span><strong class="font-mono-num text-emerald-300 dark:text-emerald-300">+100%</strong></div>
               </div>
               <ul class="list-disc pl-4 space-y-1.5 text-xs text-[#b99ab8] dark:text-[#f4e6f7]">
                 <li>O líder precisa estar sem battle sign para ativar o Share XP.</li>
@@ -3521,10 +3579,10 @@
         const idx = Number(wheelState.selectedVessel ?? 0);
         const g = wheelState.gems[idx] || { q: 'none', m1: 'hp150', m2: 'fire2', sup: 0, grade: 4 };
         return `
-          <div class="rounded-2xl border-2 border-amber-400 bg-amber-50/70 p-4 space-y-3 text-xs text-[#f4e6f7] shadow-sm">
+          <div class="rounded-2xl border-2 border-amber-400 bg-amber-500/15 p-4 space-y-3 text-xs text-[#f4e6f7] shadow-sm">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <div class="text-[10px] font-extrabold uppercase tracking-wide text-amber-800">💎 Vaso de Gema selecionado</div>
+                <div class="text-[10px] font-extrabold uppercase tracking-wide text-amber-300">💎 Vaso de Gema selecionado</div>
                 <div class="text-base font-extrabold text-[#f4e6f7]">Vaso ${idx + 1} · ${escapeHtml(v.gemName)}</div>
               </div>
               <span class="rounded-full bg-[#190b1a] text-white px-2.5 py-0.5 text-[10px] font-bold">${g.q === 'none' ? 'Vazio' : g.q.toUpperCase()}</span>
@@ -3533,7 +3591,7 @@
             <div class="space-y-2">
               <label class="block space-y-1">
                 <span class="text-[10px] font-extrabold uppercase text-[#b99ab8]">Qualidade da Gema</span>
-                <select data-gem-idx="${idx}" data-gem-field="q" class="w-full rounded-lg border-2 border-[#59203b] bg-white px-2.5 py-2 text-xs font-bold text-[#f4e6f7]">
+                <select data-gem-idx="${idx}" data-gem-field="q" class="w-full rounded-lg border-2 border-[#59203b] bg-[#240d1d] px-2.5 py-2 text-xs font-bold text-[#f4e6f7]">
                   <option value="none" ${g.q === 'none' ? 'selected' : ''}>Vazio (sem gema)</option>
                   <option value="lesser" ${g.q === 'lesser' ? 'selected' : ''}>Lesser Gem (1 mod básico)</option>
                   <option value="regular" ${g.q === 'regular' ? 'selected' : ''}>Regular Gem (2 mods básicos)</option>
@@ -3544,7 +3602,7 @@
               ${g.q === 'none' ? `<div class="text-[11px] text-[#b99ab8]">Escolha uma qualidade acima para encaixar a gema direto neste vaso da roda!</div>` : `
                 <label class="block space-y-1">
                   <span class="text-[10px] font-extrabold uppercase text-[#b99ab8]">Mod Básico 1</span>
-                  <select data-gem-idx="${idx}" data-gem-field="m1" class="w-full rounded-lg border border-[#59203b] bg-white px-2.5 py-1.5 text-xs font-semibold">
+                  <select data-gem-idx="${idx}" data-gem-field="m1" class="w-full rounded-lg border border-[#59203b] bg-[#240d1d] px-2.5 py-1.5 text-xs font-semibold">
                     ${GEM_BASIC_MODS.map(m => `<option value="${m.id}" ${g.m1 === m.id ? 'selected' : ''}>${m.label}</option>`).join('')}
                   </select>
                 </label>
@@ -3552,7 +3610,7 @@
                 ${(g.q === 'regular' || g.q === 'greater') ? `
                   <label class="block space-y-1">
                     <span class="text-[10px] font-extrabold uppercase text-[#b99ab8]">Mod Básico 2</span>
-                    <select data-gem-idx="${idx}" data-gem-field="m2" class="w-full rounded-lg border border-[#59203b] bg-white px-2.5 py-1.5 text-xs font-semibold">
+                    <select data-gem-idx="${idx}" data-gem-field="m2" class="w-full rounded-lg border border-[#59203b] bg-[#240d1d] px-2.5 py-1.5 text-xs font-semibold">
                       ${GEM_BASIC_MODS.map(m => `<option value="${m.id}" ${g.m2 === m.id ? 'selected' : ''}>${m.label}</option>`).join('')}
                     </select>
                   </label>
@@ -3560,8 +3618,8 @@
 
                 ${g.q === 'greater' ? `
                   <label class="block space-y-1">
-                    <span class="text-[10px] font-extrabold uppercase text-amber-900">★ Mod Supremo (${escapeHtml(v.label)})</span>
-                    <select data-gem-idx="${idx}" data-gem-field="sup" class="w-full rounded-lg border-2 border-amber-400 bg-white px-2.5 py-1.5 text-xs font-extrabold text-amber-950">
+                    <span class="text-[10px] font-extrabold uppercase text-amber-300">★ Mod Supremo (${escapeHtml(v.label)})</span>
+                    <select data-gem-idx="${idx}" data-gem-field="sup" class="w-full rounded-lg border-2 border-amber-400 bg-[#240d1d] px-2.5 py-1.5 text-xs font-extrabold text-amber-300">
                       ${v.supremeMods.map((sm, si) => `<option value="${si}" ${Number(g.sup) === si ? 'selected' : ''}>${escapeHtml(sm)}</option>`).join('')}
                     </select>
                   </label>
@@ -3569,7 +3627,7 @@
 
                 <label class="block space-y-1">
                   <span class="text-[10px] font-extrabold uppercase text-[#b99ab8]">Fragment Workshop Grade</span>
-                  <select data-gem-idx="${idx}" data-gem-field="grade" class="w-full rounded-lg border border-[#59203b] bg-white px-2.5 py-1.5 text-xs font-mono-num font-bold">
+                  <select data-gem-idx="${idx}" data-gem-field="grade" class="w-full rounded-lg border border-[#59203b] bg-[#240d1d] px-2.5 py-1.5 text-xs font-mono-num font-bold">
                     ${[1, 2, 3, 4].map(gr => `<option value="${gr}" ${Number(g.grade || 4) === gr ? 'selected' : ''}>Grade ${gr}${gr === 4 ? ' (máx oficial)' : ''}</option>`).join('')}
                   </select>
                 </label>
@@ -3582,8 +3640,8 @@
       if (selType === 'rev') {
         const rev = sum.unlockedRevs.find(r => r.id === selSlice.dId) || sum.unlockedRevs[0];
         return `
-          <div class="rounded-2xl border-2 border-emerald-400 bg-emerald-50/70 p-4 space-y-2 text-xs text-[#f4e6f7] shadow-sm">
-            <div class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-800">✨ Habilidade de Revelação (${rev.name})</div>
+          <div class="rounded-2xl border-2 border-emerald-400 bg-emerald-500/15 p-4 space-y-2 text-xs text-[#f4e6f7] shadow-sm">
+            <div class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-300">✨ Habilidade de Revelação (${rev.name})</div>
             <div class="text-base font-extrabold text-[#f4e6f7]">${escapeHtml(rev.rev)}</div>
             <div class="text-[#b99ab8] leading-snug">${escapeHtml(rev.revDesc)}</div>
             <div class="pt-1 font-mono-num font-bold text-[#b99ab8]">Progresso no quadrante: ${rev.pts} / 1.000 pts (Estágio ${rev.stage})</div>
@@ -3615,9 +3673,9 @@
           </div>
 
           <div class="grid grid-cols-4 gap-1.5">
-            <button type="button" data-slice-adj="min" class="rounded-lg border border-rose-300 bg-white hover:bg-rose-50 text-rose-800 py-1.5 text-[11px] font-extrabold">− Max</button>
-            <button type="button" data-slice-adj="-10" class="rounded-lg border border-rose-300 bg-white hover:bg-rose-50 text-rose-800 py-1.5 text-[11px] font-extrabold">− 10</button>
-            <button type="button" data-slice-adj="10" class="rounded-lg border border-emerald-300 bg-white hover:bg-emerald-50 text-emerald-800 py-1.5 text-[11px] font-extrabold">+ 10</button>
+            <button type="button" data-slice-adj="min" class="rounded-lg border border-rose-300 bg-[#240d1d] hover:bg-rose-500/15 text-rose-300 py-1.5 text-[11px] font-extrabold">− Max</button>
+            <button type="button" data-slice-adj="-10" class="rounded-lg border border-rose-300 bg-[#240d1d] hover:bg-rose-500/15 text-rose-300 py-1.5 text-[11px] font-extrabold">− 10</button>
+            <button type="button" data-slice-adj="10" class="rounded-lg border border-emerald-300 bg-[#240d1d] hover:bg-emerald-500/15 text-emerald-300 py-1.5 text-[11px] font-extrabold">+ 10</button>
             <button type="button" data-slice-adj="max" class="rounded-lg border border-emerald-400 bg-emerald-600 hover:bg-emerald-500 text-white py-1.5 text-[11px] font-extrabold">+ Max</button>
           </div>
 
@@ -3648,7 +3706,7 @@
               <div class="flex flex-wrap gap-1.5">
                 <a href="${tibiaPlannerUrl}" target="_blank" rel="noopener noreferrer" class="rounded-xl bg-[#190b1a] hover:bg-[#240d1d] text-white px-3 py-1.5 text-xs font-extrabold">🌐 Abrir no Tibia.com</a>
                 <button type="button" id="wheelAutoFillBtn" class="rounded-xl bg-[#7f1d35] hover:bg-[#a855f7] text-white px-3 py-1.5 text-xs font-extrabold">Auto-preencher</button>
-                <button type="button" id="wheelResetBtn" class="rounded-xl border border-[#59203b] bg-white hover:bg-[#2e0f20] text-[#b99ab8] px-3 py-1.5 text-xs font-extrabold">Resetar</button>
+                <button type="button" id="wheelResetBtn" class="rounded-xl border border-[#59203b] bg-[#240d1d] hover:bg-[#2e0f20] text-[#b99ab8] px-3 py-1.5 text-xs font-extrabold">Resetar</button>
                 <button type="button" id="wheelCopyBtn" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 text-xs font-extrabold">Copiar resumo</button>
               </div>
             </div>
@@ -3658,7 +3716,7 @@
                 <button type="button" data-wheel-voc="${k}" class="rounded-xl border-2 px-3 py-1.5 text-xs font-extrabold transition ${
                   wheelState.voc === k
                     ? 'border-[#59203b] bg-[#190b1a] text-white shadow-sm'
-                    : 'border-[#59203b] bg-white text-[#b99ab8] hover:bg-[#2e0f20]'
+                    : 'border-[#59203b] bg-[#240d1d] text-[#b99ab8] hover:bg-[#2e0f20]'
                 }">${cfg.icon} ${cfg.label}</button>
               `).join('')}
             </div>
@@ -3678,7 +3736,7 @@
               <div class="lg:col-span-5 space-y-3">
                 ${renderWheelInspector(sum)}
 
-                <div class="rounded-2xl border border-[#59203b] bg-white p-3.5 space-y-2.5 shadow-sm">
+                <div class="rounded-2xl border border-[#59203b] bg-[#240d1d] p-3.5 space-y-2.5 shadow-sm">
                   <div class="grid grid-cols-2 gap-2">
                     <div>
                       <label for="wheelLevelInput" class="block text-[10px] font-extrabold uppercase text-[#b99ab8] mb-1">Level</label>
@@ -3691,7 +3749,7 @@
                   </div>
                   <div class="flex items-center justify-between text-xs font-bold">
                     <span class="text-[#b99ab8]">Promotion Points</span>
-                    <span class="font-mono-num ${sum.remaining < 0 ? 'text-rose-600' : 'text-emerald-700'}">${sum.spent} / ${sum.budget}</span>
+                    <span class="font-mono-num ${sum.remaining < 0 ? 'text-rose-600' : 'text-emerald-300'}">${sum.spent} / ${sum.budget}</span>
                   </div>
                   <div class="h-2 w-full rounded-full bg-[#2e0f20] overflow-hidden">
                     <div class="h-full ${sum.remaining < 0 ? 'bg-rose-500' : 'bg-emerald-500'}" style="width:${pctUsed.toFixed(1)}%"></div>
@@ -3699,13 +3757,13 @@
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 text-center">
-                  <div class="rounded-xl bg-rose-50 border border-rose-200 p-2"><div class="text-[10px] font-extrabold uppercase text-rose-700">HP</div><div class="font-mono-num font-extrabold text-sm text-rose-900">+${sum.hp.toLocaleString('pt-BR')}</div></div>
+                  <div class="rounded-xl bg-rose-500/15 border border-rose-200 p-2"><div class="text-[10px] font-extrabold uppercase text-rose-300">HP</div><div class="font-mono-num font-extrabold text-sm text-rose-300">+${sum.hp.toLocaleString('pt-BR')}</div></div>
                   <div class="rounded-xl bg-[#240d1d] border border-[#a855f7]/50 p-2"><div class="text-[10px] font-extrabold uppercase text-[#ff7be5]">Mana</div><div class="font-mono-num font-extrabold text-sm text-[#f4e6f7]">+${sum.mana.toLocaleString('pt-BR')}</div></div>
-                  <div class="rounded-xl bg-amber-50 border border-amber-200 p-2"><div class="text-[10px] font-extrabold uppercase text-amber-800">Cap</div><div class="font-mono-num font-extrabold text-sm text-amber-950">+${sum.cap.toLocaleString('pt-BR')}</div></div>
-                  <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2"><div class="text-[10px] font-extrabold uppercase text-emerald-700">Dano/Cura</div><div class="font-mono-num font-extrabold text-sm text-emerald-900">+${sum.dmgHeal}</div></div>
+                  <div class="rounded-xl bg-amber-500/15 border border-amber-200 p-2"><div class="text-[10px] font-extrabold uppercase text-amber-300">Cap</div><div class="font-mono-num font-extrabold text-sm text-amber-300">+${sum.cap.toLocaleString('pt-BR')}</div></div>
+                  <div class="rounded-xl bg-emerald-500/15 border border-emerald-200 p-2"><div class="text-[10px] font-extrabold uppercase text-emerald-300">Dano/Cura</div><div class="font-mono-num font-extrabold text-sm text-emerald-300">+${sum.dmgHeal}</div></div>
                 </div>
 
-                <div class="rounded-2xl border border-[#59203b] bg-white p-3 space-y-1.5 text-xs shadow-sm">
+                <div class="rounded-2xl border border-[#59203b] bg-[#240d1d] p-3 space-y-1.5 text-xs shadow-sm">
                   <div class="flex items-center justify-between">
                     <label for="wheelTibiaCodeInput" class="text-[10px] font-extrabold uppercase text-[#b99ab8]">Código Oficial Tibia.com</label>
                     <span class="text-[10px] text-[#b99ab8]">Gemas: ${sum.gemCount}/8 · Res: +${sum.gemRes}%</span>
@@ -3714,7 +3772,7 @@
                     <input id="wheelTibiaCodeInput" type="text" value="${escapeHtml(curCode)}" class="flex-1 min-w-0 rounded-lg border border-[#59203b] bg-[#240d1d] px-2 py-1.5 font-mono-num text-[11px] font-bold text-[#f4e6f7]">
                     <a href="${tibiaPlannerUrl}" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-[#7f1d35] hover:bg-[#a855f7] text-white px-2.5 py-1.5 text-[11px] font-extrabold">Abrir ↗</a>
                   </div>
-                  ${sum.activeSupreme.length > 0 ? `<div class="pt-1 text-[11px] text-amber-900"><strong>Supremos ativos:</strong> ${sum.activeSupreme.map(s => escapeHtml(s)).join(' · ')}</div>` : ''}
+                  ${sum.activeSupreme.length > 0 ? `<div class="pt-1 text-[11px] text-amber-300"><strong>Supremos ativos:</strong> ${sum.activeSupreme.map(s => escapeHtml(s)).join(' · ')}</div>` : ''}
                 </div>
               </div>
             </div>
@@ -4042,7 +4100,7 @@
     function buildHuntCardsHtml(q, matches) {
       if (matches.length === 0) {
         const wikiUrl = q ? `https://www.tibiawiki.com.br/index.php?search=${encodeURIComponent(q)}` : 'https://www.tibiawiki.com.br/wiki/Imbuements';
-        return `<div class="rounded-2xl border border-[#59203b] bg-white p-6 text-center text-sm text-[#b99ab8] space-y-3">
+        return `<div class="rounded-2xl border border-[#59203b] bg-[#240d1d] p-6 text-center text-sm text-[#b99ab8] space-y-3">
           <div>Nenhum spawn local encontrado para <strong>${escapeHtml(q || 'esse filtro')}</strong>.</div>
           <a href="${wikiUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-[#7f1d35] hover:bg-[#a855f7] text-white px-4 py-2 text-xs font-extrabold">🔎 Buscar "${escapeHtml(q || 'Imbuements')}" no TibiaWiki BR ↗</a>
         </div>`;
@@ -4050,7 +4108,7 @@
       return matches.map((sp, i) => {
         const isSel = state.huntSelectedId === sp.id;
         return `
-          <div data-hunt-select="${sp.id}" class="cursor-pointer rounded-2xl border-2 ${isSel ? 'border-[#a855f7]/50 ring-2 ring-sky-200' : (i === 0 && (q || state.huntMinLvl) ? 'border-emerald-400' : 'border-[#59203b]')} bg-white p-2.5 space-y-1.5 text-[#f4e6f7] shadow-sm hover:border-[#a855f7]/50 transition">
+          <div data-hunt-select="${sp.id}" class="cursor-pointer rounded-2xl border-2 ${isSel ? 'border-[#a855f7]/50 ring-2 ring-sky-200' : (i === 0 && (q || state.huntMinLvl) ? 'border-emerald-400' : 'border-[#59203b]')} bg-[#240d1d] p-2.5 space-y-1.5 text-[#f4e6f7] shadow-sm hover:border-[#a855f7]/50 transition">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5">
@@ -4058,11 +4116,11 @@
                   <h3 class="text-xs sm:text-[13px] font-extrabold leading-snug text-[#f4e6f7] break-words">${escapeHtml(sp.name)}</h3>
                 </div>
                 <div class="text-[11px] text-[#b99ab8]">📍 <strong>${escapeHtml(sp.city)}</strong> — ${escapeHtml(sp.loc)}</div>
-                ${SPAWN_ACCESS_MAP[sp.id] ? `<div class="mt-1 inline-flex items-center gap-1 rounded-md bg-amber-50 border border-amber-200 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">🔑 Acesso: ${escapeHtml(SPAWN_ACCESS_MAP[sp.id])}</div>` : ''}
+                ${SPAWN_ACCESS_MAP[sp.id] ? `<div class="mt-1 inline-flex items-center gap-1 rounded-md bg-amber-500/15 border border-amber-200 px-1.5 py-0.5 text-[10px] font-bold text-amber-300">🔑 Acesso: ${escapeHtml(SPAWN_ACCESS_MAP[sp.id])}</div>` : ''}
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="rounded-lg bg-[#2e0f20] border border-[#59203b] px-2 py-0.5 text-[11px] font-mono-num font-bold text-[#b99ab8]">Lvl ${sp.minLvl}–${sp.maxLvl}</span>
-                <button type="button" data-hunt-fav="${sp.id}" title="Salvar nas minhas tasks" class="rounded-lg border px-2 py-0.5 text-xs font-extrabold ${sp.isMine ? 'border-amber-400 bg-amber-100 text-amber-800' : 'border-[#59203b] bg-white text-[#b99ab8] hover:bg-[#2e0f20]'}">${sp.isMine ? '★' : '☆'}</button>
+                <button type="button" data-hunt-fav="${sp.id}" title="Salvar nas minhas tasks" class="rounded-lg border px-2 py-0.5 text-xs font-extrabold ${sp.isMine ? 'border-amber-400 bg-amber-500/15 text-amber-300' : 'border-[#59203b] bg-[#240d1d] text-[#b99ab8] hover:bg-[#2e0f20]'}">${sp.isMine ? '★' : '☆'}</button>
               </div>
             </div>
 
@@ -4070,13 +4128,13 @@
               ${sp.creatures.map(c => {
                 const isHit = q && (c.n.toLowerCase().includes(q) || (c.item || '').toLowerCase().includes(q));
                 return `<span class="rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${
-                  isHit ? 'border-amber-400 bg-amber-100 text-amber-950 font-extrabold' : 'border-[#59203b] bg-[#240d1d] text-[#b99ab8]'
+                  isHit ? 'border-amber-400 bg-amber-500/15 text-amber-300 font-extrabold' : 'border-[#59203b] bg-[#240d1d] text-[#b99ab8]'
                 }"><strong>~${c.q}x</strong> ${escapeHtml(c.n)}${c.item ? ` <span class="text-[#ff7be5] font-normal">· ${escapeHtml(c.item)}</span>` : ''}</span>`;
               }).join('')}
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#59203b] text-[11px]">
-              <span class="text-[#b99ab8]">XP: <strong class="text-[#f4e6f7]">${sp.xp}</strong> · Profit: <strong class="text-emerald-800">${sp.profit}</strong> · 💡 ${escapeHtml(sp.tip)}</span>
+              <span class="text-[#b99ab8]">XP: <strong class="text-[#f4e6f7]">${sp.xp}</strong> · Profit: <strong class="text-emerald-300">${sp.profit}</strong> · 💡 ${escapeHtml(sp.tip)}</span>
               <button type="button" data-hunt-map="${sp.x},${sp.y},${sp.z}" class="shrink-0 rounded-lg border border-[#a855f7]/50 bg-[#240d1d] hover:bg-[#a855f7] text-[#f4e6f7] px-2.5 py-1 text-[10px] font-extrabold">Abrir Mapa (${sp.x},${sp.y},${sp.z})</button>
             </div>
           </div>
@@ -4170,7 +4228,7 @@
         box.innerHTML = `
           <div class="rounded-xl border border-[#a855f7]/50 bg-[#240d1d]/70 px-3 py-2 text-[11px] text-[#f4e6f7] flex flex-wrap items-center justify-between gap-2">
             <span>🌐 <strong>${tibiaAllCreatures.length} criaturas oficiais</strong> carregadas via TibiaData API. Digite qualquer nome (ex.: <em>Gazer</em>, <em>Ferumbras</em>, <em>Rotworm</em>, <em>Undead Dragon</em>) para abrir spawns, rotas e quests no TibiaWiki!</span>
-            ${boosted ? `<span class="inline-flex items-center gap-1 rounded-full bg-amber-100 border border-amber-300 px-2 py-0.5 font-extrabold text-amber-900">⭐ Boosted hoje: ${escapeHtml(boosted.name)}</span>` : ''}
+            ${boosted ? `<span class="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-300 px-2 py-0.5 font-extrabold text-amber-300">⭐ Boosted hoje: ${escapeHtml(boosted.name)}</span>` : ''}
           </div>
         `;
         return;
@@ -4191,7 +4249,7 @@
               const wikiBr = `https://www.tibiawiki.com.br/wiki/${encodeURIComponent(c.name.replace(/ /g, '_'))}`;
               const wikiEn = `https://tibia.fandom.com/wiki/${encodeURIComponent(c.name.replace(/ /g, '_'))}`;
               return `
-                <div class="flex items-center justify-between gap-2 rounded-xl border border-[#a855f7]/50 bg-white px-2.5 py-1.5">
+                <div class="flex items-center justify-between gap-2 rounded-xl border border-[#a855f7]/50 bg-[#240d1d] px-2.5 py-1.5">
                   <div class="flex items-center gap-2 min-w-0">
                     ${c.img ? `<img src="${escapeHtml(c.img)}" alt="" class="w-7 h-7 object-contain shrink-0" loading="lazy" />` : ''}
                     <div class="min-w-0">
@@ -4224,7 +4282,7 @@
       document.querySelectorAll('[data-hunt-mode]').forEach(btn => {
         const active = btn.dataset.huntMode === state.huntMode;
         btn.className = `rounded-xl border-2 px-3 py-1.5 text-xs font-extrabold transition ${
-          active ? 'border-[#59203b] bg-[#190b1a] text-white' : 'border-[#59203b] bg-white text-[#b99ab8] hover:bg-[#2e0f20]'
+          active ? 'border-[#59203b] bg-[#190b1a] text-white' : 'border-[#59203b] bg-[#240d1d] text-[#b99ab8] hover:bg-[#2e0f20]'
         }`;
       });
     }
@@ -4240,13 +4298,13 @@
 
       return `
         <div class="space-y-4">
-          <div class="rounded-3xl border-2 border-[#59203b] bg-gradient-to-br from-white via-slate-50 to-emerald-50/60 text-[#f4e6f7] shadow-xl p-4 sm:p-5 space-y-3.5">
+          <div class="rounded-3xl border-2 border-[#59203b] bg-gradient-to-br from-[#190b1a] via-[#240d1d] to-[#2e0f20] text-[#f4e6f7] shadow-xl p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 class="text-xl font-extrabold text-[#f4e6f7]">🏹 Hunt Finder & Task Delivery Map</h2>
                 <p class="text-xs text-[#b99ab8]">Inspirado no <strong>TibiaRoute Task Delivery Map</strong>: busque por <strong>monstro</strong>, <strong>item de task</strong> ou <strong>cidade</strong> e veja o respawn no mapa interativo.</p>
               </div>
-              <a href="https://tibiaroute.com/br/task-delivery-map" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#59203b] bg-white hover:bg-[#2e0f20] px-3 py-1.5 text-[11px] font-extrabold text-[#b99ab8]">TibiaRoute ↗</a>
+              <a href="https://tibiaroute.com/br/task-delivery-map" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#59203b] bg-[#240d1d] hover:bg-[#2e0f20] px-3 py-1.5 text-[11px] font-extrabold text-[#b99ab8]">TibiaRoute ↗</a>
             </div>
 
             <div class="flex flex-wrap gap-1.5">
@@ -4257,19 +4315,19 @@
                 ['mine', `Minhas (${state.huntMineIds.size})`],
               ].map(([k, lbl]) => `
                 <button type="button" data-hunt-mode="${k}" class="rounded-xl border-2 px-3 py-1.5 text-xs font-extrabold transition ${
-                  state.huntMode === k ? 'border-[#59203b] bg-[#190b1a] text-white' : 'border-[#59203b] bg-white text-[#b99ab8] hover:bg-[#2e0f20]'
+                  state.huntMode === k ? 'border-[#59203b] bg-[#190b1a] text-white' : 'border-[#59203b] bg-[#240d1d] text-[#b99ab8] hover:bg-[#2e0f20]'
                 }">${lbl}</button>
               `).join('')}
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <input id="huntQueryInput" type="text" autocomplete="off" value="${escapeHtml(state.huntQuery)}" placeholder="Buscar monstro, item de task ou cidade (ex.: troll, Medicine Pouch)..." class="sm:col-span-2 w-full rounded-xl border-2 border-[#59203b] bg-white px-3.5 py-2.5 text-sm font-semibold text-[#f4e6f7] placeholder:text-[#b99ab8] focus:outline-none focus:border-emerald-500">
-              <input id="huntLvlInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="${escapeHtml(state.huntMinLvl)}" placeholder="Seu level (ex.: 1100)" class="w-full rounded-xl border-2 border-[#59203b] bg-white px-3.5 py-2.5 text-sm font-mono-num font-bold text-[#f4e6f7] placeholder:text-[#b99ab8] focus:outline-none focus:border-emerald-500">
+              <input id="huntQueryInput" type="text" autocomplete="off" value="${escapeHtml(state.huntQuery)}" placeholder="Buscar monstro, item de task ou cidade (ex.: troll, Medicine Pouch)..." class="sm:col-span-2 w-full rounded-xl border-2 border-[#59203b] bg-[#240d1d] px-3.5 py-2.5 text-sm font-semibold text-[#f4e6f7] placeholder:text-[#b99ab8] focus:outline-none focus:border-emerald-500">
+              <input id="huntLvlInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="${escapeHtml(state.huntMinLvl)}" placeholder="Seu level (ex.: 1100)" class="w-full rounded-xl border-2 border-[#59203b] bg-[#240d1d] px-3.5 py-2.5 text-sm font-mono-num font-bold text-[#f4e6f7] placeholder:text-[#b99ab8] focus:outline-none focus:border-emerald-500">
             </div>
 
             <div class="flex flex-wrap gap-1.5">
-              ${quickTags.map(t => `<button type="button" data-hunt-tag="${escapeHtml(t)}" class="rounded-full border border-[#59203b] bg-white hover:bg-emerald-50 hover:border-emerald-400 px-2.5 py-1 text-[11px] font-bold text-[#b99ab8]">${escapeHtml(t)}</button>`).join('')}
-              <button type="button" id="huntClearBtn" class="rounded-full border border-rose-300 bg-rose-50 hover:bg-rose-100 px-2.5 py-1 text-[11px] font-bold text-rose-700">Limpar</button>
+              ${quickTags.map(t => `<button type="button" data-hunt-tag="${escapeHtml(t)}" class="rounded-full border border-[#59203b] bg-[#240d1d] hover:bg-emerald-500/15 hover:border-emerald-400 px-2.5 py-1 text-[11px] font-bold text-[#b99ab8]">${escapeHtml(t)}</button>`).join('')}
+              <button type="button" id="huntClearBtn" class="rounded-full border border-rose-300 bg-rose-500/15 hover:bg-rose-500/15 px-2.5 py-1 text-[11px] font-bold text-rose-300">Limpar</button>
             </div>
 
             <div id="huntLiveCreaturesBox" class="mt-1"></div>
@@ -4282,7 +4340,7 @@
             <div class="lg:col-span-5 xl:col-span-4 space-y-2 lg:max-h-[700px] lg:overflow-y-auto lg:pr-1" id="huntResultsList">${buildHuntCardsHtml(q, matches)}</div>
 
             <div class="lg:col-span-7 xl:col-span-8 space-y-2 lg:sticky lg:top-16">
-              <div class="rounded-2xl border-2 border-[#59203b] bg-white p-3 shadow-md space-y-2 text-[#f4e6f7]">
+              <div class="rounded-2xl border-2 border-[#59203b] bg-[#240d1d] p-3 shadow-md space-y-2 text-[#f4e6f7]">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="min-w-0">
                     <div id="huntMapFloorLabel" class="text-[10px] font-extrabold uppercase text-[#ff7be5]">Mapa Interativo (Floor ${mapZ === 7 ? 'Ground' : (mapZ < 7 ? '+' + (7 - mapZ) : '-' + (mapZ - 7))})</div>
@@ -4302,9 +4360,9 @@
                   </div>
                   <div class="flex items-center gap-1 bg-[#2e0f20] border border-[#59203b] rounded-lg px-1.5 py-0.5">
                     <span class="text-[10px] font-bold text-[#b99ab8] mr-0.5">Zoom:</span>
-                    <button type="button" data-hunt-zoom="-1" title="Diminuir zoom" class="rounded bg-white border border-[#59203b] hover:bg-[#3d152a] w-6 h-6 text-xs font-extrabold text-[#b99ab8] flex items-center justify-center">−</button>
+                    <button type="button" data-hunt-zoom="-1" title="Diminuir zoom" class="rounded bg-[#240d1d] border border-[#59203b] hover:bg-[#3d152a] w-6 h-6 text-xs font-extrabold text-[#b99ab8] flex items-center justify-center">−</button>
                     <span id="huntZoomVal" class="min-w-[26px] text-center text-[11px] font-mono-num font-extrabold text-[#f4e6f7]">${Number(state.huntMapZoom ?? 2)}×</span>
-                    <button type="button" data-hunt-zoom="1" title="Aumentar zoom" class="rounded bg-white border border-[#59203b] hover:bg-[#3d152a] w-6 h-6 text-xs font-extrabold text-[#b99ab8] flex items-center justify-center">+</button>
+                    <button type="button" data-hunt-zoom="1" title="Aumentar zoom" class="rounded bg-[#240d1d] border border-[#59203b] hover:bg-[#3d152a] w-6 h-6 text-xs font-extrabold text-[#b99ab8] flex items-center justify-center">+</button>
                   </div>
                 </div>
                 <div class="rounded-xl overflow-hidden border border-[#59203b] bg-[#100712]">
@@ -4696,7 +4754,7 @@
       document.querySelectorAll('[data-imbue-cat]').forEach(btn => {
         const active = btn.dataset.imbueCat === state.imbueCat;
         btn.className = `rounded-lg px-2.5 py-1 text-[11px] font-bold border transition ${
-          active ? 'bg-white text-[#f4e6f7] border-white' : 'bg-[#240d1d] text-[#f4e6f7] border-[#59203b] hover:bg-[#2e0f20]'
+          active ? 'bg-[#240d1d] text-[#f4e6f7] border-white' : 'bg-[#240d1d] text-[#f4e6f7] border-[#59203b] hover:bg-[#2e0f20]'
         }`;
       });
     }
@@ -4754,7 +4812,7 @@
               <div class="flex flex-wrap gap-1.5">
                 ${cats.map(c => `
                   <button type="button" data-imbue-cat="${c.id}" class="rounded-lg px-2.5 py-1 text-[11px] font-bold border transition ${
-                    state.imbueCat === c.id ? 'bg-white text-[#f4e6f7] border-white' : 'bg-[#240d1d] text-[#f4e6f7] border-[#59203b] hover:bg-[#2e0f20]'
+                    state.imbueCat === c.id ? 'bg-[#240d1d] text-[#f4e6f7] border-white' : 'bg-[#240d1d] text-[#f4e6f7] border-[#59203b] hover:bg-[#2e0f20]'
                   }">${c.label}</button>
                 `).join('')}
               </div>
@@ -5254,7 +5312,7 @@
         const live = state.indirectLive[it.name.toLowerCase()];
         const isOn = !!live?.online;
         const st = inferIndirectStatus(it);
-        const rowTone = st === 'hunted' ? 'bg-rose-50/40 dark:bg-rose-950/15' : '';
+        const rowTone = st === 'hunted' ? 'bg-rose-500/15 dark:bg-rose-950/15' : '';
         const charUrl = `https://www.tibia.com/community/?subtopic=characters&name=${encodeURIComponent(it.currentName || it.name)}`;
         const displayLvl = live?.level ?? (it.level != null ? it.level : '—');
         const effVoc = (live?.vocation && live.vocation !== '—') ? live.vocation : (it.vocation || '');
@@ -5275,11 +5333,11 @@
         const lookupName = it.currentName || it.name;
         const statusChecked = !!(live?.onlineChecked || live?.fetched);
         const statusBadge = isOn
-          ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>ONLINE</span>`
+          ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 px-2 py-0.5 text-[10px] font-extrabold text-emerald-300 dark:text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>ONLINE</span>`
           : (statusChecked
             ? `<span class="inline-flex items-center gap-1 rounded-full bg-[#2e0f20]/70 dark:bg-[#240d1d] border border-[#59203b] dark:border-[#59203b] px-2 py-0.5 text-[10px] font-bold text-[#b99ab8] dark:text-[#b99ab8]">OFFLINE</span>`
             : `<span class="inline-flex items-center rounded-full bg-[#2e0f20] dark:bg-[#240d1d] px-2 py-0.5 text-[10px] italic text-[#b99ab8]">${state.indirectLoading ? 'Verificando...' : '—'}</span>`);
-        const onRowTone = isOn ? 'bg-emerald-50/60 dark:bg-emerald-950/25' : rowTone;
+        const onRowTone = isOn ? 'bg-emerald-500/15 dark:bg-emerald-950/25' : rowTone;
         return `
           <tr class="border-t border-[#59203b] dark:border-[#59203b] hover:bg-[#240d1d] dark:hover:bg-[#3d152a] ${onRowTone}">
             <td class="px-3 py-2 text-xs font-extrabold whitespace-nowrap">
@@ -5295,7 +5353,7 @@
             <td class="px-3 py-2 text-right whitespace-nowrap space-x-1">
               ${tibSpyBtnHtml(lookupName)}
               <button type="button" data-ind-exiva="${escapeHtml(it.name)}" class="rounded bg-[#7f1d35] hover:bg-[#a855f7] text-white px-2 py-0.5 text-[10px] font-bold">Exiva</button>
-              <button type="button" data-ind-remove="${escapeHtml(it.name)}" class="rounded bg-rose-100 hover:bg-rose-200 text-rose-800 px-2 py-0.5 text-[10px] font-bold">Remover</button>
+              <button type="button" data-ind-remove="${escapeHtml(it.name)}" class="rounded bg-rose-500/15 hover:bg-rose-500/15 text-rose-300 px-2 py-0.5 text-[10px] font-bold">Remover</button>
             </td>
           </tr>
         `;
@@ -5318,7 +5376,7 @@
         onBtn.textContent = `🟢 Só online (${onCount})`;
         onBtn.className = state.indirectOnlineOnly
           ? 'rounded-lg border border-emerald-500 bg-emerald-600 text-white px-2.5 py-1 text-[11px] font-extrabold transition'
-          : 'rounded-lg border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 px-2.5 py-1 text-[11px] font-extrabold transition';
+          : 'rounded-lg border border-emerald-300 dark:border-emerald-700 bg-emerald-500/15 dark:bg-emerald-950/30 text-emerald-300 dark:text-emerald-300 hover:bg-emerald-500/15 px-2.5 py-1 text-[11px] font-extrabold transition';
       }
       updateHuntedTabBadges();
     }
@@ -5338,14 +5396,14 @@
       const onCount = (state.indirectHunteds || []).filter(x => state.indirectLive[x.name.toLowerCase()]?.online).length;
       return `
         <div class="space-y-4">
-          <div class="rounded-2xl border-2 border-amber-300 dark:border-amber-500/40 bg-white dark:bg-obs-panel p-4 shadow-lg space-y-3">
+          <div class="rounded-2xl border-2 border-amber-300 dark:border-amber-500/40 bg-[#240d1d] dark:bg-obs-panel p-4 shadow-lg space-y-3">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 class="text-xl font-extrabold text-[#f4e6f7] dark:text-[#f4e6f7]">🎯 Hunteds Indiretos — Ex-Last Choice (últimos 6 meses)</h2>
                 <p class="text-xs text-[#b99ab8] dark:text-[#b99ab8]">Lista consolidada de jogadores que passaram pela <strong>Last Choice</strong> nos últimos 6 meses (registro <strong>Last Choice Freedom</strong> + <strong>Tades Bell</strong> + <strong>Yanumark</strong>). Status online, vocação, mundo e guild atual vêm ao vivo via <strong>TibiaData v5</strong> (com cache automático no navegador).</p>
               </div>
               <div class="flex flex-wrap gap-1.5 items-center">
-                <span id="indCountBadge" class="rounded-lg bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 text-xs font-extrabold">${onCount} online · ${state.indirectHunteds.length} total</span>
+                <span id="indCountBadge" class="rounded-lg bg-amber-500/15 text-amber-300 border border-amber-300 px-2.5 py-1 text-xs font-extrabold">${onCount} online · ${state.indirectHunteds.length} total</span>
                 <button type="button" id="indRefreshBtn" class="rounded-lg bg-[#190b1a] hover:bg-[#240d1d] dark:bg-emerald-500 dark:text-[#f4e6f7] text-white px-3 py-1 text-xs font-extrabold">${state.indirectLoading ? `Atualizando (${state.indirectProgress || '...'})` : '🔄 Atualizar online / dados'}</button>
                 <button type="button" id="indCopyExivaBtn" class="rounded-lg bg-[#7f1d35] hover:bg-[#a855f7] text-white px-3 py-1 text-xs font-extrabold">📋 Exiva online</button>
                 <a href="https://tibspy.com" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-violet-600 hover:bg-violet-500 text-white px-3 py-1 text-xs font-extrabold">🕵️ Abrir TibSpy ↗</a>
@@ -5356,7 +5414,7 @@
               <div id="indStatusPills" class="flex flex-wrap gap-1.5">
                 ${buildIndirectStatusPillsHtml()}
               </div>
-              <button type="button" id="indOnlineOnlyBtn" class="${state.indirectOnlineOnly ? 'rounded-lg border border-emerald-500 bg-emerald-600 text-white px-2.5 py-1 text-[11px] font-extrabold transition' : 'rounded-lg border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 px-2.5 py-1 text-[11px] font-extrabold transition'}">🟢 Só online (${onCount})</button>
+              <button type="button" id="indOnlineOnlyBtn" class="${state.indirectOnlineOnly ? 'rounded-lg border border-emerald-500 bg-emerald-600 text-white px-2.5 py-1 text-[11px] font-extrabold transition' : 'rounded-lg border border-emerald-300 dark:border-emerald-700 bg-emerald-500/15 dark:bg-emerald-950/30 text-emerald-300 dark:text-emerald-300 hover:bg-emerald-500/15 px-2.5 py-1 text-[11px] font-extrabold transition'}">🟢 Só online (${onCount})</button>
             </div>
 
             <div class="flex flex-wrap gap-1.5 text-[11px]">
@@ -5368,10 +5426,10 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 pt-2 border-t border-[#59203b] dark:border-[#59203b]">
               <div class="lg:col-span-5">
-                <input id="indFilterInput" type="text" autocomplete="off" value="${escapeHtml(state.indirectFilter)}" placeholder="Filtrar nome, vocação, mundo, guild ou observação..." class="w-full rounded-xl border border-[#59203b] dark:border-[#59203b] bg-white dark:bg-obs-bg px-3 py-2 text-xs text-[#f4e6f7] dark:text-[#f4e6f7]" />
+                <input id="indFilterInput" type="text" autocomplete="off" value="${escapeHtml(state.indirectFilter)}" placeholder="Filtrar nome, vocação, mundo, guild ou observação..." class="w-full rounded-xl border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-obs-bg px-3 py-2 text-xs text-[#f4e6f7] dark:text-[#f4e6f7]" />
               </div>
               <div class="lg:col-span-5">
-                <textarea id="indBulkInput" rows="1" placeholder="Adicionar player(s) — 1 por linha (ex.: Nome | saiu em DD/MM)" class="w-full rounded-xl border border-[#59203b] dark:border-[#59203b] bg-white dark:bg-obs-bg px-3 py-2 text-xs text-[#f4e6f7] dark:text-[#f4e6f7]"></textarea>
+                <textarea id="indBulkInput" rows="1" placeholder="Adicionar player(s) — 1 por linha (ex.: Nome | saiu em DD/MM)" class="w-full rounded-xl border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-obs-bg px-3 py-2 text-xs text-[#f4e6f7] dark:text-[#f4e6f7]"></textarea>
               </div>
               <div class="lg:col-span-2">
                 <button type="button" id="indAddBtn" class="w-full h-full min-h-[34px] rounded-xl bg-amber-500 hover:bg-amber-400 text-[#f4e6f7] font-extrabold text-xs px-3 py-2">➕ Adicionar</button>
@@ -5392,7 +5450,7 @@
                     <th class="px-3 py-2 text-right">Ações</th>
                   </tr>
                 </thead>
-                <tbody id="indTableBody" class="bg-white dark:bg-obs-panel">
+                <tbody id="indTableBody" class="bg-[#240d1d] dark:bg-obs-panel">
                   ${buildIndirectRowsHtml()}
                 </tbody>
               </table>
@@ -5458,9 +5516,9 @@
       return rows.map(m => {
         const charUrl = `https://www.tibia.com/community/?subtopic=characters&name=${encodeURIComponent(m.name)}`;
         const statusBadge = m.online
-          ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 px-2 py-0.5 text-[10px] font-extrabold text-emerald-700 dark:text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>ONLINE</span>`
+          ? `<span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 px-2 py-0.5 text-[10px] font-extrabold text-emerald-300 dark:text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>ONLINE</span>`
           : `<span class="inline-flex items-center gap-1 rounded-full bg-[#2e0f20]/70 dark:bg-[#240d1d] border border-[#59203b] dark:border-[#59203b] px-2 py-0.5 text-[10px] font-bold text-[#b99ab8] dark:text-[#b99ab8]">OFFLINE</span>`;
-        const rowCls = m.online ? 'bg-emerald-50/60 dark:bg-emerald-950/25' : '';
+        const rowCls = m.online ? 'bg-emerald-500/15 dark:bg-emerald-950/25' : '';
         return `
           <tr class="border-t border-[#59203b] dark:border-[#59203b] hover:bg-[#240d1d] dark:hover:bg-[#3d152a] ${rowCls}">
             <td class="px-3 py-2 text-xs font-extrabold whitespace-nowrap">
@@ -5538,9 +5596,9 @@
     }
 
     function getStaminaXpBadge(min) {
-      if (min > 39 * 60) return { label: '150% XP (Bônus)', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40', bar: 'bg-emerald-500' };
-      if (min >= 14 * 60) return { label: '100% XP (Normal)', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/40', bar: 'bg-amber-500' };
-      return { label: '50% XP (Reduzida)', cls: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40', bar: 'bg-rose-500' };
+      if (min > 39 * 60) return { label: '150% XP (Bônus)', cls: 'bg-emerald-500/15 text-emerald-300 dark:text-emerald-300 border-emerald-500/40', bar: 'bg-emerald-500' };
+      if (min >= 14 * 60) return { label: '100% XP (Normal)', cls: 'bg-amber-500/15 text-amber-300 dark:text-amber-300 border-amber-500/40', bar: 'bg-amber-500' };
+      return { label: '50% XP (Reduzida)', cls: 'bg-rose-500/15 text-rose-300 dark:text-rose-300 border-rose-500/40', bar: 'bg-rose-500' };
     }
 
     function calcStaminaOfflineMinutes(curMin, tgtMin, includeGrace = true) {
@@ -5607,7 +5665,7 @@
       setTimeout(updateStaminaLive, 15);
       return `
         <div class="space-y-4">
-          <div class="rounded-2xl border-2 border-emerald-400/50 bg-white dark:bg-obs-panel p-5 shadow-lg space-y-4">
+          <div class="rounded-2xl border-2 border-emerald-400/50 bg-[#240d1d] dark:bg-obs-panel p-5 shadow-lg space-y-4">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 class="text-xl font-extrabold text-[#f4e6f7] dark:text-[#f4e6f7]">⚡ Calculadora de Stamina (Tibia)</h2>
@@ -5629,17 +5687,17 @@
                 <div class="grid grid-cols-2 gap-3">
                   <label class="text-[11px] font-bold text-[#b99ab8] dark:text-[#f4e6f7] space-y-1">
                     <span>Stamina atual (HH:MM)</span>
-                    <input id="stamCurInput" type="text" value="${escapeHtml(state.stamina.current)}" placeholder="39:00" class="w-full rounded-lg border border-[#59203b] dark:border-[#59203b] bg-white dark:bg-obs-panel px-3 py-2 text-sm font-mono-num font-bold text-[#f4e6f7] dark:text-[#f4e6f7]" />
+                    <input id="stamCurInput" type="text" value="${escapeHtml(state.stamina.current)}" placeholder="39:00" class="w-full rounded-lg border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-obs-panel px-3 py-2 text-sm font-mono-num font-bold text-[#f4e6f7] dark:text-[#f4e6f7]" />
                   </label>
                   <label class="text-[11px] font-bold text-[#b99ab8] dark:text-[#f4e6f7] space-y-1">
                     <span>Stamina alvo (HH:MM)</span>
-                    <input id="stamTgtInput" type="text" value="${escapeHtml(state.stamina.target)}" placeholder="42:00" class="w-full rounded-lg border border-[#59203b] dark:border-[#59203b] bg-white dark:bg-obs-panel px-3 py-2 text-sm font-mono-num font-bold text-[#f4e6f7] dark:text-[#f4e6f7]" />
+                    <input id="stamTgtInput" type="text" value="${escapeHtml(state.stamina.target)}" placeholder="42:00" class="w-full rounded-lg border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-obs-panel px-3 py-2 text-sm font-mono-num font-bold text-[#f4e6f7] dark:text-[#f4e6f7]" />
                   </label>
                 </div>
 
                 <div class="flex flex-wrap gap-1.5 items-center">
                   <span class="text-[10px] font-bold text-[#b99ab8] mr-1">Meta rápida:</span>
-                  ${['39:00', '40:00', '41:00', '42:00'].map(v => `<button type="button" data-stam-preset="${v}" class="rounded-lg border border-[#59203b] dark:border-[#59203b] bg-white dark:bg-obs-panel hover:bg-emerald-500/20 px-2 py-0.5 text-[11px] font-mono-num font-bold text-[#b99ab8] dark:text-[#f4e6f7]">${v}</button>`).join('')}
+                  ${['39:00', '40:00', '41:00', '42:00'].map(v => `<button type="button" data-stam-preset="${v}" class="rounded-lg border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-obs-panel hover:bg-emerald-500/20 px-2 py-0.5 text-[11px] font-mono-num font-bold text-[#b99ab8] dark:text-[#f4e6f7]">${v}</button>`).join('')}
                 </div>
 
                 <label class="inline-flex items-center gap-2 text-xs text-[#b99ab8] dark:text-[#f4e6f7] cursor-pointer">
@@ -5648,8 +5706,8 @@
                 </label>
 
                 <div class="rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3 space-y-1">
-                  <div class="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-300">Tempo total offline necessário</div>
-                  <div id="stamTotalOut" class="text-2xl font-extrabold font-mono-num text-emerald-800 dark:text-emerald-200">—</div>
+                  <div class="text-[10px] uppercase font-bold text-emerald-300 dark:text-emerald-300">Tempo total offline necessário</div>
+                  <div id="stamTotalOut" class="text-2xl font-extrabold font-mono-num text-emerald-300 dark:text-emerald-200">—</div>
                   <div class="text-xs text-[#b99ab8] dark:text-[#f4e6f7]">Pronta em: <strong id="stamReadyOut">—</strong></div>
                 </div>
 
@@ -5662,16 +5720,16 @@
                 <div class="grid grid-cols-2 gap-3">
                   <label class="text-[11px] font-bold text-[#b99ab8] dark:text-[#f4e6f7] space-y-1">
                     <span>Horas offline</span>
-                    <input id="stamOffH" type="number" min="0" max="200" value="${Number(state.stamina.offHours) || 0}" class="w-full rounded-lg border border-[#59203b] dark:border-[#59203b] bg-white dark:bg-obs-panel px-3 py-2 text-sm font-mono-num font-bold text-[#f4e6f7] dark:text-[#f4e6f7]" />
+                    <input id="stamOffH" type="number" min="0" max="200" value="${Number(state.stamina.offHours) || 0}" class="w-full rounded-lg border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-obs-panel px-3 py-2 text-sm font-mono-num font-bold text-[#f4e6f7] dark:text-[#f4e6f7]" />
                   </label>
                   <label class="text-[11px] font-bold text-[#b99ab8] dark:text-[#f4e6f7] space-y-1">
                     <span>Minutos offline</span>
-                    <input id="stamOffM" type="number" min="0" max="59" value="${Number(state.stamina.offMins) || 0}" class="w-full rounded-lg border border-[#59203b] dark:border-[#59203b] bg-white dark:bg-obs-panel px-3 py-2 text-sm font-mono-num font-bold text-[#f4e6f7] dark:text-[#f4e6f7]" />
+                    <input id="stamOffM" type="number" min="0" max="59" value="${Number(state.stamina.offMins) || 0}" class="w-full rounded-lg border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-obs-panel px-3 py-2 text-sm font-mono-num font-bold text-[#f4e6f7] dark:text-[#f4e6f7]" />
                   </label>
                 </div>
                 <div class="flex flex-wrap gap-1.5 items-center">
                   <span class="text-[10px] font-bold text-[#b99ab8] mr-1">Atalho:</span>
-                  ${[6, 8, 12, 18, 24].map(h => `<button type="button" data-stam-off="${h}" class="rounded-lg border border-[#59203b] dark:border-[#59203b] bg-white dark:bg-obs-panel hover:bg-[#a855f7]/20 px-2 py-0.5 text-[11px] font-bold text-[#b99ab8] dark:text-[#f4e6f7]">${h}h</button>`).join('')}
+                  ${[6, 8, 12, 18, 24].map(h => `<button type="button" data-stam-off="${h}" class="rounded-lg border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-obs-panel hover:bg-[#a855f7]/20 px-2 py-0.5 text-[11px] font-bold text-[#b99ab8] dark:text-[#f4e6f7]">${h}h</button>`).join('')}
                 </div>
                 <div class="rounded-xl border border-[#a855f7]/35 bg-[#a855f7]/10 p-3 space-y-1.5">
                   <div class="text-[10px] uppercase font-bold text-[#ff7be5] dark:text-[#ff7be5]">Stamina ao relogar</div>
@@ -5808,7 +5866,8 @@
       if (state.view === 'xp_ranking') render({ background: true });
       try {
         const days = xpPeriodToDays(period);
-        const sinceDate = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+        const queryDays = period === '24h' ? 7 : days;
+        const sinceDate = new Date(Date.now() - queryDays * 86400000).toISOString().slice(0, 10);
         const PAGE_SIZE = 1000;
         const MAX_PAGES = 30;
         let all = [];
@@ -5841,8 +5900,9 @@
           const dt = String(row.snap_date);
           const cur = byChar.get(ck);
           if (!cur) {
-            byChar.set(ck, { key: ck, name: canon, firstDate: dt, lastDate: dt, firstXp: xp, lastXp: xp, firstLvl: lvl, lastLvl: lvl, snaps: 1 });
+            byChar.set(ck, { key: ck, name: canon, firstDate: dt, lastDate: dt, firstXp: xp, lastXp: xp, firstLvl: lvl, lastLvl: lvl, snaps: 1, list: [{ dt, xp, lvl }] });
           } else {
+            cur.list.push({ dt, xp, lvl });
             if (dt < cur.firstDate) { cur.firstDate = dt; cur.firstXp = xp; cur.firstLvl = lvl; }
             if (dt > cur.lastDate) { cur.lastDate = dt; cur.lastXp = xp; cur.lastLvl = lvl; }
             cur.snaps++;
@@ -5854,9 +5914,24 @@
         for (const [ck, agg] of byChar.entries()) {
           const pl = playerMap.get(ck);
           if (!pl) continue;
-          const xpGain = Math.max(0, agg.lastXp - agg.firstXp);
-          const rawDelta = agg.lastXp - agg.firstXp;
-          const lvlDelta = (pl.level || agg.lastLvl) - agg.firstLvl;
+          let effFirstXp = agg.firstXp;
+          let effLastXp = agg.lastXp;
+          let effFirstLvl = agg.firstLvl;
+          let effFirstDate = agg.firstDate;
+          let effLastDate = agg.lastDate;
+          if (period === '24h' && Array.isArray(agg.list) && agg.list.length >= 2) {
+            const sorted = agg.list.slice().sort((a, b) => a.dt.localeCompare(b.dt));
+            const latest = sorted[sorted.length - 1];
+            const prev = sorted[sorted.length - 2];
+            effFirstXp = prev.xp;
+            effLastXp = latest.xp;
+            effFirstLvl = prev.lvl;
+            effFirstDate = prev.dt;
+            effLastDate = latest.dt;
+          }
+          const xpGain = Math.max(0, effLastXp - effFirstXp);
+          const rawDelta = effLastXp - effFirstXp;
+          const lvlDelta = (pl.level || agg.lastLvl) - effFirstLvl;
           rows.push({
             name: pl.name,
             guild: pl.guild,
@@ -5872,7 +5947,8 @@
           });
         }
         rows.sort((a, b) => (b.xpGain - a.xpGain) || (b.lvlDelta - a.lvlDelta) || (b.level - a.level));
-        state.xpCache[period] = { rows, loadedAt: Date.now(), totalSnaps: all.length, sinceDate };
+        const uniqueDates = new Set(all.map(r => String(r.snap_date || '')).filter(Boolean));
+        state.xpCache[period] = { rows, loadedAt: Date.now(), totalSnaps: all.length, sinceDate, availableDays: uniqueDates.size };
       } catch (err) {
         state.xpError = err?.message || 'Erro ao carregar snapshots de XP.';
       } finally {
@@ -5935,7 +6011,7 @@
               <div class="flex items-center gap-1.5">
                 ${r.online ? '<span class="h-2 w-2 rounded-full bg-emerald-400 pulse-dot" title="Online agora"></span>' : ''}
                 <button type="button" data-action="exiva-name" data-name="${escapeHtml(r.name)}" class="text-xs font-bold hover:underline">${escapeHtml(r.name)}</button>
-                <a href="${tibiaUrl}" target="_blank" rel="noopener noreferrer" title="Tibia.com" class="text-[10px] text-[#b99ab8] hover:text-[#a855f7]">↗</a>
+                ${tibiaProfileBtnHtml(r.name)} ${formerNameBadgeHtml(r.name)}
                 ${tibSpyBtnHtml(r.name)}
                 ${typeof tibiaRingBtnHtml === 'function' ? tibiaRingBtnHtml(r.name) : ''}
               </div>
@@ -5954,26 +6030,27 @@
       return `
         <div class="space-y-3">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-card p-3.5 shadow-sm">
+            <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-card p-3.5 shadow-sm">
               <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">XP Divergentes (${periodLabel})</div>
               <div class="mt-1 text-xl font-extrabold font-mono-num text-emerald-400">${formatXpShort(divXp)}</div>
             </div>
-            <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-card p-3.5 shadow-sm">
+            <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-card p-3.5 shadow-sm">
               <div class="text-[10px] font-bold uppercase tracking-wider text-rose-400">XP Last Choice (${periodLabel})</div>
               <div class="mt-1 text-xl font-extrabold font-mono-num text-rose-400">${formatXpShort(lcXp)}</div>
             </div>
-            <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-card p-3.5 shadow-sm">
+            <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-card p-3.5 shadow-sm">
               <div class="text-[10px] font-bold uppercase tracking-wider text-[#a855f7]">Top Farm (${periodLabel})</div>
               <div class="mt-1 text-sm font-extrabold truncate">${top1 ? `${escapeHtml(top1.name)} (${formatXpShort(top1.xpGain)})` : '—'}</div>
+              ${cache?.availableDays && cache.availableDays < xpPeriodToDays(period) ? `<div class="mt-1 text-[10px] text-amber-300 font-semibold">ℹ️ Histórico salvo: ${cache.availableDays} dia(s)</div>` : ''}
             </div>
           </div>
 
-          <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-card overflow-hidden shadow-sm">
+          <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-card overflow-hidden shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 bg-[#240d1d] dark:bg-obs-panel border-b border-[#59203b] dark:border-obs-border">
               <div class="flex flex-wrap items-center gap-1.5">${pills}</div>
               <div class="flex flex-wrap items-center gap-1.5">
                 ${gPills}
-                <input id="xpSearchInput" type="text" value="${escapeHtml(state.xpQuery)}" placeholder="Buscar player..." class="rounded-md border border-[#59203b] dark:border-obs-border bg-white dark:bg-obs-bg px-2.5 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-[#a855f7] w-36">
+                <input id="xpSearchInput" type="text" value="${escapeHtml(state.xpQuery)}" placeholder="Buscar player..." class="rounded-md border border-[#59203b] dark:border-obs-border bg-[#240d1d] dark:bg-obs-bg px-2.5 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-[#a855f7] w-36">
                 <button type="button" id="xpRefreshBtn" class="px-2.5 py-1 rounded-md bg-[#2e0f20] dark:bg-obs-hover hover:bg-[#2e0f20] dark:hover:bg-[#44474e] text-xs font-bold">↻</button>
               </div>
             </div>
@@ -6108,7 +6185,7 @@
 
       return `
         <div class="space-y-4">
-          <div class="rounded-2xl border-2 border-emerald-300 dark:border-emerald-500/40 bg-white dark:bg-obs-panel p-4 shadow-lg space-y-4">
+          <div class="rounded-2xl border-2 border-emerald-300 dark:border-emerald-500/40 bg-[#240d1d] dark:bg-obs-panel p-4 shadow-lg space-y-4">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 class="text-xl font-extrabold text-[#f4e6f7] dark:text-[#f4e6f7]">📊 Placar da Guerra — Divergentes vs. Last Choice</h2>
@@ -6118,15 +6195,15 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div class="rounded-xl border border-emerald-300 dark:border-emerald-500/40 bg-emerald-50/60 dark:bg-emerald-950/20 p-3">
-                <div class="text-[11px] font-extrabold uppercase text-emerald-700 dark:text-emerald-300">Divergentes (mortes sofridas)</div>
-                <div class="text-2xl font-black font-mono-num text-emerald-900 dark:text-[#f4e6f7] mt-0.5">${divAll.length}</div>
-                <div class="text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold">${divPvP.length} PvP · ${divPvE} PvE</div>
+              <div class="rounded-xl border border-emerald-300 dark:border-emerald-500/40 bg-emerald-500/15 dark:bg-emerald-950/20 p-3">
+                <div class="text-[11px] font-extrabold uppercase text-emerald-300 dark:text-emerald-300">Divergentes (mortes sofridas)</div>
+                <div class="text-2xl font-black font-mono-num text-emerald-300 dark:text-[#f4e6f7] mt-0.5">${divAll.length}</div>
+                <div class="text-[11px] text-emerald-300 dark:text-emerald-300 font-semibold">${divPvP.length} PvP · ${divPvE} PvE</div>
               </div>
-              <div class="rounded-xl border border-rose-300 dark:border-rose-500/40 bg-rose-50/60 dark:bg-rose-950/20 p-3">
-                <div class="text-[11px] font-extrabold uppercase text-rose-700 dark:text-rose-300">Last Choice (mortes sofridas)</div>
-                <div class="text-2xl font-black font-mono-num text-rose-900 dark:text-[#f4e6f7] mt-0.5">${lcAll.length}</div>
-                <div class="text-[11px] text-rose-700 dark:text-rose-300 font-semibold">${lcPvP.length} PvP · ${lcPvE} PvE</div>
+              <div class="rounded-xl border border-rose-300 dark:border-rose-500/40 bg-rose-500/15 dark:bg-rose-950/20 p-3">
+                <div class="text-[11px] font-extrabold uppercase text-rose-300 dark:text-rose-300">Last Choice (mortes sofridas)</div>
+                <div class="text-2xl font-black font-mono-num text-rose-300 dark:text-[#f4e6f7] mt-0.5">${lcAll.length}</div>
+                <div class="text-[11px] text-rose-300 dark:text-rose-300 font-semibold">${lcPvP.length} PvP · ${lcPvE} PvE</div>
               </div>
               <div class="rounded-xl border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#190b1a] p-3">
                 <div class="text-[11px] font-extrabold uppercase text-[#b99ab8]">Saldo PvP (Divergentes)</div>
@@ -6175,9 +6252,9 @@
                 ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                     ${topKillers.map((k, idx) => {
                       const gBadge = k.guild === 'divergentes'
-                        ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-extrabold">DIV</span>`
+                        ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 dark:text-emerald-300 font-extrabold">DIV</span>`
                         : (k.guild === 'last_choice'
-                          ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 font-extrabold">LC</span>`
+                          ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 dark:text-rose-300 font-extrabold">LC</span>`
                           : '');
                       return `<div class="flex items-center justify-between gap-2 rounded-lg border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#190b1a] px-2.5 py-1.5 text-xs">
                         <div class="min-w-0 truncate"><span class="text-[#b99ab8] font-mono-num mr-1">#${idx + 1}</span><strong class="text-[#f4e6f7] dark:text-[#f4e6f7]">${escapeHtml(k.name)}</strong> ${gBadge}</div>
@@ -6198,14 +6275,14 @@
       const onCount = (state.akatsukiiMembers || []).filter(m => m.online).length;
       return `
         <div class="space-y-4">
-          <div class="rounded-2xl border-2 border-purple-300 dark:border-purple-500/40 bg-white dark:bg-obs-panel p-4 shadow-lg space-y-3">
+          <div class="rounded-2xl border-2 border-purple-300 dark:border-purple-500/40 bg-[#240d1d] dark:bg-obs-panel p-4 shadow-lg space-y-3">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h2 class="text-xl font-extrabold text-[#f4e6f7] dark:text-[#f4e6f7]">☁️ Akatsukii (Hunteds — Serdebra)</h2>
                 <p class="text-xs text-[#b99ab8] dark:text-[#b99ab8]">Todos os membros atuais da guild <strong>Akatsukii</strong> ao vivo via <strong>TibiaData v5</strong>, com botão <strong>Exiva</strong> e <strong>🕵️ Spy (TibSpy)</strong> em cada linha.</p>
               </div>
               <div class="flex flex-wrap gap-1.5 items-center">
-                <span id="akaCountBadge" class="rounded-lg bg-purple-100 text-purple-900 border border-purple-300 px-2.5 py-1 text-xs font-extrabold">${state.akatsukiiMeta.loaded ? `${onCount} online · ${state.akatsukiiMembers.length} membros` : 'Carregando...'}</span>
+                <span id="akaCountBadge" class="rounded-lg bg-purple-500/15 text-purple-300 border border-purple-300 px-2.5 py-1 text-xs font-extrabold">${state.akatsukiiMeta.loaded ? `${onCount} online · ${state.akatsukiiMembers.length} membros` : 'Carregando...'}</span>
                 <button type="button" id="akaCopyExivaBtn" class="rounded-lg bg-[#7f1d35] hover:bg-[#a855f7] text-white px-3 py-1 text-xs font-extrabold">📋 Exiva online</button>
                 <button type="button" id="akaRefreshBtn" class="rounded-lg bg-[#190b1a] hover:bg-[#240d1d] dark:bg-purple-500 dark:text-[#f4e6f7] text-white px-3 py-1 text-xs font-extrabold">${state.akatsukiiMeta.loading ? 'Atualizando...' : '🔄 Atualizar guild'}</button>
                 <a href="https://www.tibia.com/community/?subtopic=guilds&page=view&GuildName=Akatsukii" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#240d1d] px-2.5 py-1 text-xs font-bold text-[#b99ab8] dark:text-[#f4e6f7]">Tibia.com ↗</a>
@@ -6213,7 +6290,7 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-[#59203b] dark:border-[#59203b]">
-              <input id="akaFilterInput" type="text" autocomplete="off" value="${escapeHtml(state.akatsukiiFilter)}" placeholder="Filtrar nome, vocação ou rank..." class="flex-1 min-w-[200px] rounded-xl border border-[#59203b] dark:border-[#59203b] bg-white dark:bg-obs-bg px-3 py-2 text-xs text-[#f4e6f7] dark:text-[#f4e6f7]" />
+              <input id="akaFilterInput" type="text" autocomplete="off" value="${escapeHtml(state.akatsukiiFilter)}" placeholder="Filtrar nome, vocação ou rank..." class="flex-1 min-w-[200px] rounded-xl border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-obs-bg px-3 py-2 text-xs text-[#f4e6f7] dark:text-[#f4e6f7]" />
               <label class="inline-flex items-center gap-1.5 text-xs font-bold text-[#b99ab8] dark:text-[#f4e6f7] cursor-pointer">
                 <input id="akaOnlineOnlyChk" type="checkbox" ${state.akatsukiiOnlineOnly ? 'checked' : ''} class="rounded border-[#59203b]" />
                 Só online
@@ -6232,7 +6309,7 @@
                     <th class="px-3 py-2 text-right">Ações</th>
                   </tr>
                 </thead>
-                <tbody id="akaTableBody" class="bg-white dark:bg-obs-panel">
+                <tbody id="akaTableBody" class="bg-[#240d1d] dark:bg-obs-panel">
                   ${buildAkatsukiiRowsHtml()}
                 </tbody>
               </table>
@@ -6355,7 +6432,7 @@
 
       return `
         <div class="space-y-3">
-          <div class="rounded-xl border border-[#a855f7]/30 bg-white dark:bg-obs-card p-3.5 space-y-3 shadow-sm">
+          <div class="rounded-xl border border-[#a855f7]/30 bg-[#240d1d] dark:bg-obs-card p-3.5 space-y-3 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#ff7be5]">🗺 Mapa Completo do Tibia — Superfície e Todos os Andares (+7 até -8)</h2>
@@ -6367,7 +6444,7 @@
                   <span class="px-2 py-1 text-[11px] font-mono-num font-bold bg-[#2e0f20] dark:bg-obs-panel border-x border-[#59203b] dark:border-obs-border">Zoom ${state.mapZoom}</span>
                   <button type="button" data-map-zoom="1" class="px-2.5 py-1 text-xs font-extrabold hover:bg-[#2e0f20] dark:hover:bg-obs-hover transition" title="Aproximar (Zoom +)">+</button>
                 </div>
-                <a href="https://tibiaroute.com/br/fiendish-map" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/20 px-2.5 py-1 text-[11px] font-semibold">TibiaRoute Exiva/Fiendish ↗</a>
+                <a href="https://tibiaroute.com/br/fiendish-map" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300 dark:text-amber-300 hover:bg-amber-500/20 px-2.5 py-1 text-[11px] font-semibold">TibiaRoute Exiva/Fiendish ↗</a>
                 <a href="${fullUrl}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-[#7f1d35] hover:bg-[#a855f7] text-white px-2.5 py-1 text-[11px] font-semibold">Tela Cheia ↗</a>
               </div>
             </div>
@@ -6400,12 +6477,30 @@
             </div>
           </div>
 
+          <div class="rounded-xl border border-amber-500/35 bg-[#240d1d] p-3 space-y-2.5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">🧭 Radar de Distâncias Exiva (estilo TibiaRoute)</div>
+              <div class="flex flex-wrap gap-1 text-[10px] font-mono-num">
+                <span class="rounded bg-emerald-500/20 border border-emerald-500/40 px-1.5 py-0.5 text-emerald-300">Very Near &lt;5</span>
+                <span class="rounded bg-sky-500/20 border border-sky-500/40 px-1.5 py-0.5 text-sky-300">Normal 5–100</span>
+                <span class="rounded bg-amber-500/20 border border-amber-500/40 px-1.5 py-0.5 text-amber-300">Far 101–274</span>
+                <span class="rounded bg-rose-500/20 border border-rose-500/40 px-1.5 py-0.5 text-rose-300">Very Far &gt;274 sqm</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="exivaParseInput" type="text" placeholder="Cole o exiva (ex.: Player is very far to the north-east.)" class="flex-1 min-w-[210px] rounded-lg border border-[#59203b] bg-[#190b1a] px-2.5 py-1.5 text-xs text-[#f4e6f7] focus:outline-none focus:border-[#a855f7]">
+              <button type="button" id="exivaParseBtn" class="rounded-lg bg-[#7f1d35] hover:bg-[#a855f7] text-white px-3 py-1.5 text-xs font-bold transition">Calcular Faixa</button>
+            </div>
+            <div id="exivaParseResult" class="text-[11px] text-[#b99ab8]">Cole uma mensagem de Exiva acima para ver direção estimada, faixa de distância (<strong>Normal / Far / Very Far</strong>) e anel visual no radar abaixo.</div>
+            <div id="exivaRadarSvgWrap" class="hidden pt-1 flex justify-center"></div>
+          </div>
+
           <div class="rounded-xl border border-[#59203b] dark:border-obs-border bg-[#100712] overflow-hidden shadow-sm">
             <iframe
               id="tibiaMapIframe"
               src="${embedUrl}"
               class="w-full border-0"
-              style="height: 620px;"
+              style="height: 580px;"
               loading="lazy"
               allowfullscreen
               title="Mapa Completo do Tibia — TibiaMaps.io"
@@ -6470,7 +6565,7 @@
           <span>📍</span>
           <span>Último exiva: <strong class="${isEnemy ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}">${escapeHtml(latest.name)}</strong> (${escapeHtml(guildLabel)}) foi exivado <strong>${formatExivaBannerText(latest.lastExivaAt)}</strong>${locTxt}.</span>
         </div>
-        <button type="button" data-action="exiva-name" data-name="${escapeHtml(latest.name)}" class="shrink-0 rounded-md border border-[#a855f7]/40 bg-white/70 dark:bg-obs-bg px-2 py-0.5 text-[10px] font-bold hover:bg-[#a855f7]/20 transition">Copiar Exiva</button>
+        <button type="button" data-action="exiva-name" data-name="${escapeHtml(latest.name)}" class="shrink-0 rounded-md border border-[#a855f7]/40 bg-[#240d1d]/70 dark:bg-obs-bg px-2 py-0.5 text-[10px] font-bold hover:bg-[#a855f7]/20 transition">Copiar Exiva</button>
       `;
     }
 
@@ -6522,6 +6617,297 @@
       }
     }
 
+
+    // =========================================================================
+    // 🧮 CALCULADORA DE EXPERIÊNCIA (Dedicada)
+    // =========================================================================
+    function renderXpCalcView() {
+      const players = (state.players || []).slice().sort((a, b) => (b.level || 0) - (a.level || 0));
+      const playerOpts = players.map(pl => `<option value="${escapeHtml(pl.name)}" data-lvl="${pl.level || 0}">${escapeHtml(pl.name)} (Lvl ${pl.level || 0})</option>`).join('');
+      const defLvl = Number(state.xpCalcCurLvl) || 500;
+      const defTgt = Number(state.xpCalcTgtLvl) || (defLvl + 50);
+      const defAvg = Number(state.xpCalcAvgDaily) || 50000000;
+      const milestones = [10, 25, 50, 100].map(step => {
+        const t = defLvl + step;
+        const needed = Math.max(0, tibiaTotalExpForLevel(t) - tibiaTotalExpForLevel(defLvl));
+        const days = defAvg > 0 ? Math.ceil(needed / defAvg) : '—';
+        return `<tr class="border-t border-[#59203b]/70">
+          <td class="px-3 py-2 font-mono-num font-bold text-[#ff7be5]">Lvl ${t} (+${step})</td>
+          <td class="px-3 py-2 font-mono-num text-right text-amber-300">${formatNumberPT(needed)} XP</td>
+          <td class="px-3 py-2 font-mono-num text-right text-emerald-300 font-bold">${days === '—' ? '—' : `${days} dia(s)`}</td>
+        </tr>`;
+      }).join('');
+
+      return `
+        <div class="space-y-3">
+          <div class="rounded-xl border border-[#a855f7]/35 bg-[#240d1d] p-4 shadow-sm space-y-3">
+            <div>
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#ff7be5]">🧮 Calculadora de Experiência</h2>
+              <p class="text-xs text-[#b99ab8] mt-0.5">Calcule quanto de XP falta para qualquer level e a previsão de data com base na sua média diária (ou escolha um personagem da war).</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <label class="space-y-1 text-xs">
+                <span class="font-bold text-[#b99ab8]">Puxar personagem (opcional)</span>
+                <select id="xpCalcPlayerSelect" class="w-full rounded-lg border border-[#59203b] bg-[#190b1a] px-2.5 py-2 text-xs text-[#f4e6f7]">
+                  <option value="">— Selecionar —</option>
+                  ${playerOpts}
+                </select>
+              </label>
+              <label class="space-y-1 text-xs">
+                <span class="font-bold text-[#b99ab8]">Level atual</span>
+                <input id="xpCalcCurInput" type="number" min="1" max="5000" value="${defLvl}" class="w-full rounded-lg border border-[#59203b] bg-[#190b1a] px-2.5 py-2 text-xs font-mono-num text-[#f4e6f7]">
+              </label>
+              <label class="space-y-1 text-xs">
+                <span class="font-bold text-[#b99ab8]">Level desejado</span>
+                <input id="xpCalcTgtInput" type="number" min="2" max="5000" value="${defTgt}" class="w-full rounded-lg border border-[#59203b] bg-[#190b1a] px-2.5 py-2 text-xs font-mono-num text-[#f4e6f7]">
+              </label>
+              <label class="space-y-1 text-xs">
+                <span class="font-bold text-[#b99ab8]">XP média por dia</span>
+                <input id="xpCalcAvgInput" type="number" min="0" step="100000" value="${defAvg}" class="w-full rounded-lg border border-[#59203b] bg-[#190b1a] px-2.5 py-2 text-xs font-mono-num text-[#f4e6f7]">
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <label class="space-y-1 text-xs">
+                <span class="font-bold text-[#b99ab8]">Atalho: XP por hora</span>
+                <input id="xpCalcXphInput" type="number" min="0" step="100000" placeholder="ex.: 15000000" class="w-full rounded-lg border border-[#59203b] bg-[#190b1a] px-2.5 py-1.5 text-xs font-mono-num text-[#f4e6f7]">
+              </label>
+              <label class="space-y-1 text-xs">
+                <span class="font-bold text-[#b99ab8]">Horas de hunt por dia</span>
+                <input id="xpCalcHoursInput" type="number" min="0" max="24" step="0.5" value="2" class="w-full rounded-lg border border-[#59203b] bg-[#190b1a] px-2.5 py-1.5 text-xs font-mono-num text-[#f4e6f7]">
+              </label>
+            </div>
+            <div id="xpCalcResultBox" class="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-[#f4e6f7]">
+              ${calcPredictionHtml(defLvl, defTgt, defAvg)}
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[#59203b] bg-[#240d1d] overflow-hidden shadow-sm">
+            <div class="px-3.5 py-2.5 bg-[#190b1a] border-b border-[#59203b] text-xs font-extrabold uppercase tracking-wider text-emerald-300">Metas Rápidas</div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs">
+                <thead>
+                  <tr class="text-[10px] uppercase text-[#b99ab8] bg-[#190b1a]/60">
+                    <th class="px-3 py-2 text-left">Meta</th>
+                    <th class="px-3 py-2 text-right">XP Faltando</th>
+                    <th class="px-3 py-2 text-right">Tempo Estimado</th>
+                  </tr>
+                </thead>
+                <tbody id="xpCalcMilestonesBody">${milestones}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindXpCalcHandlers() {
+      const sel = document.getElementById('xpCalcPlayerSelect');
+      const curIn = document.getElementById('xpCalcCurInput');
+      const tgtIn = document.getElementById('xpCalcTgtInput');
+      const avgIn = document.getElementById('xpCalcAvgInput');
+      const xphIn = document.getElementById('xpCalcXphInput');
+      const hrsIn = document.getElementById('xpCalcHoursInput');
+      const resBox = document.getElementById('xpCalcResultBox');
+      const mBody = document.getElementById('xpCalcMilestonesBody');
+      if (!curIn || !tgtIn || !avgIn || !resBox) return;
+
+      const recalc = () => {
+        const curL = Number(curIn.value) || 0;
+        const tgtL = Number(tgtIn.value) || (curL + 1);
+        const avg = Number(avgIn.value) || 0;
+        state.xpCalcCurLvl = curL;
+        state.xpCalcTgtLvl = tgtL;
+        state.xpCalcAvgDaily = avg;
+        resBox.innerHTML = calcPredictionHtml(curL, tgtL, avg);
+        if (mBody) {
+          mBody.innerHTML = [10, 25, 50, 100].map(step => {
+            const t = curL + step;
+            const needed = Math.max(0, tibiaTotalExpForLevel(t) - tibiaTotalExpForLevel(curL));
+            const days = avg > 0 ? Math.ceil(needed / avg) : '—';
+            return `<tr class="border-t border-[#59203b]/70">
+              <td class="px-3 py-2 font-mono-num font-bold text-[#ff7be5]">Lvl ${t} (+${step})</td>
+              <td class="px-3 py-2 font-mono-num text-right text-amber-300">${formatNumberPT(needed)} XP</td>
+              <td class="px-3 py-2 font-mono-num text-right text-emerald-300 font-bold">${days === '—' ? '—' : `${days} dia(s)`}</td>
+            </tr>`;
+          }).join('');
+        }
+      };
+
+      const applyXph = () => {
+        const xph = Number(xphIn?.value) || 0;
+        const hrs = Number(hrsIn?.value) || 0;
+        if (xph > 0 && hrs > 0) {
+          avgIn.value = String(Math.round(xph * hrs));
+          recalc();
+        }
+      };
+
+      [curIn, tgtIn, avgIn].forEach(el => el.addEventListener('input', recalc));
+      if (xphIn) xphIn.addEventListener('input', applyXph);
+      if (hrsIn) hrsIn.addEventListener('input', applyXph);
+      if (sel) {
+        sel.addEventListener('change', async () => {
+          const opt = sel.selectedOptions[0];
+          const nm = sel.value;
+          if (!nm) return;
+          const lvl = Number(opt?.dataset?.lvl) || 0;
+          if (lvl > 0) {
+            curIn.value = String(lvl);
+            tgtIn.value = String(lvl + 50);
+          }
+          if (sbClient) {
+            try {
+              const { data } = await sbClient
+                .from('character_snapshots')
+                .select('snap_date, experience, level')
+                .ilike('char_name', nm)
+                .order('snap_date', { ascending: false })
+                .limit(31);
+              if (Array.isArray(data) && data.length >= 2) {
+                const newest = data[0];
+                const oldest = data[data.length - 1];
+                const getE = s => (s.experience != null ? Number(s.experience) : tibiaTotalExpForLevel(Number(s.level) || 0));
+                const days = Math.max(1, Math.round((new Date(newest.snap_date) - new Date(oldest.snap_date)) / 86400000));
+                const gain = Math.max(0, getE(newest) - getE(oldest));
+                avgIn.value = String(Math.round(gain / days));
+              }
+            } catch (_) {}
+          }
+          recalc();
+        });
+      }
+    }
+
+    // =========================================================================
+    // 🎭 RADAR ANTI-FUGA (Aliases / Rename / Saída de Guilda & Falso Bazar)
+    // =========================================================================
+    function renderAntiFugaView() {
+      const entries = typeof CHAR_NAME_ALIASES !== 'undefined'
+        ? Object.entries(CHAR_NAME_ALIASES)
+        : [];
+      const playerMap = new Map((state.players || []).map(pl => [String(pl.name || '').toLowerCase(), pl]));
+
+      const rows = entries.length === 0
+        ? `<tr><td colspan="4" class="px-4 py-6 text-center text-xs text-[#b99ab8]">Nenhuma troca de nome registrada em <code>name_aliases</code> ainda. O <strong>worker.js</strong> atualizado monitora automaticamente quem sair da Last Choice.</td></tr>`
+        : entries.map(([oldLow, newName]) => {
+            const pl = playerMap.get(String(newName || '').toLowerCase());
+            const gLabel = pl ? (GUILD_META[pl.guild]?.name || pl.guild) : 'Fora das guildas monitoradas';
+            const gCls = pl?.guild === 'last_choice' ? 'text-rose-400' : (pl?.guild === 'divergentes' ? 'text-emerald-400' : 'text-amber-300');
+            return `<tr class="border-t border-[#59203b]/70 hover:bg-[#2e0f20]/60 transition">
+              <td class="px-3 py-2 text-xs text-amber-300 font-semibold">${escapeHtml(oldLow)}</td>
+              <td class="px-3 py-2 text-xs font-bold text-[#f4e6f7]">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${pl?.online ? '<span class="h-2 w-2 rounded-full bg-emerald-400 pulse-dot"></span>' : ''}
+                  <span>${escapeHtml(newName)}</span>
+                  ${tibiaProfileBtnHtml(newName)}
+                </div>
+              </td>
+              <td class="px-3 py-2 text-xs font-semibold ${gCls}">${escapeHtml(gLabel)}</td>
+              <td class="px-3 py-2 text-right whitespace-nowrap">
+                <button type="button" data-action="exiva-name" data-name="${escapeHtml(newName)}" class="rounded-md border border-[#a855f7]/45 bg-[#3d152a] hover:bg-[#a855f7]/30 px-2 py-0.5 text-[10px] font-bold text-[#f4e6f7]">Exiva</button>
+              </td>
+            </tr>`;
+          }).join('');
+
+      return `
+        <div class="space-y-3">
+          <div class="rounded-xl border border-amber-500/35 bg-[#240d1d] p-4 shadow-sm space-y-2">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-amber-300">🎭 Radar Anti-Fuga — Rename, Saída de Guilda &amp; Falso Bazar</h2>
+            <p class="text-xs text-[#b99ab8]">Quando um membro da <strong>Last Choice</strong> sai da guilda, o <strong>worker.js</strong> passa a vigiá-lo automaticamente via TibiaData:</p>
+            <ul class="text-xs text-[#f4e6f7] list-disc pl-5 space-y-1">
+              <li><strong>Troca de nome (<code>former_names</code>):</strong> grava automaticamente o vínculo <em>nome antigo → nome novo</em> em <code>name_aliases</code> e alerta no <code>#alertas-war</code>.</li>
+              <li><strong>Saída sem <code>traded</code>:</strong> alerta forte suspeita de evasão ou falso bazar (tirou/colocou para parecer vendido).</li>
+              <li><strong>Com tag <code>traded</code>:</strong> <em>não remove</em> o alvo — dispara alerta para confirmação manual se foi venda real ou laranja.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-[#59203b] bg-[#240d1d] overflow-hidden shadow-sm">
+            <div class="px-3.5 py-2.5 bg-[#190b1a] border-b border-[#59203b] flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#ff7be5]">Trocas de Nome Rastreadas (${entries.length})</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs">
+                <thead>
+                  <tr class="text-[10px] uppercase text-[#b99ab8] bg-[#190b1a]/60">
+                    <th class="px-3 py-2 text-left">Nome Anterior</th>
+                    <th class="px-3 py-2 text-left">Nome Atual</th>
+                    <th class="px-3 py-2 text-left">Status / Guilda</th>
+                    <th class="px-3 py-2 text-right">Ação</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 🧭 EXIVA DISTANCE PARSER & VISUAL RADAR RING
+    // =========================================================================
+    function bindExivaRadarHandlers() {
+      const btn = document.getElementById('exivaParseBtn');
+      const inp = document.getElementById('exivaParseInput');
+      const out = document.getElementById('exivaParseResult');
+      const wrap = document.getElementById('exivaRadarSvgWrap');
+      if (!btn || !inp || !out || !wrap) return;
+
+      const parse = () => {
+        const raw = String(inp.value || '').trim();
+        if (!raw) return;
+        const low = raw.toLowerCase();
+        let band = 'normal';
+        let label = 'Normal (5–100 sqm)';
+        let color = '#38bdf8';
+        let rPx = 42;
+        if (low.includes('very far')) {
+          band = 'very_far'; label = 'Very Far (> 274 sqm)'; color = '#fb7185'; rPx = 88;
+        } else if (low.includes('far')) {
+          band = 'far'; label = 'Far (101–274 sqm)'; color = '#fbbf24'; rPx = 66;
+        } else if (low.includes('standing next') || low.includes('very near') || low.includes('to the ')) {
+          if (low.includes('standing next') || low.includes('very near')) {
+            band = 'very_near'; label = 'Very Near (< 5 sqm)'; color = '#34d399'; rPx = 18;
+          }
+        }
+        const dirMap = {
+          'north-east': -45, 'northeast': -45, 'north-west': -135, 'northwest': -135,
+          'south-east': 45, 'southeast': 45, 'south-west': 135, 'southwest': 135,
+          'north': -90, 'south': 90, 'east': 0, 'west': 180,
+        };
+        let deg = null;
+        let dirLabel = 'Sem direção';
+        for (const [k, d] of Object.entries(dirMap)) {
+          if (low.includes(k)) { deg = d; dirLabel = k.toUpperCase(); break; }
+        }
+        const rad = deg !== null ? (deg * Math.PI) / 180 : 0;
+        const cx = 105, cy = 105;
+        const tx = deg !== null ? cx + Math.cos(rad) * rPx : cx;
+        const ty = deg !== null ? cy + Math.sin(rad) * rPx : cy;
+
+        out.innerHTML = `Faixa: <strong style="color:${color}">${label}</strong> · Direção: <strong class="text-[#f4e6f7]">${dirLabel}</strong>${low.includes('higher') ? ' · <span class="text-amber-300">ACIMA</span>' : low.includes('lower') ? ' · <span class="text-sky-300">ABAIXO</span>' : ''}`;
+        wrap.classList.remove('hidden');
+        wrap.innerHTML = `
+          <svg width="210" height="210" viewBox="0 0 210 210" class="rounded-xl border border-[#59203b] bg-[#100712]">
+            <circle cx="${cx}" cy="${cy}" r="88" fill="none" stroke="#fb7185" stroke-opacity="0.35" stroke-dasharray="4 3"/>
+            <circle cx="${cx}" cy="${cy}" r="66" fill="none" stroke="#fbbf24" stroke-opacity="0.4" stroke-dasharray="4 3"/>
+            <circle cx="${cx}" cy="${cy}" r="42" fill="none" stroke="#38bdf8" stroke-opacity="0.45"/>
+            <circle cx="${cx}" cy="${cy}" r="18" fill="none" stroke="#34d399" stroke-opacity="0.5"/>
+            <line x1="${cx}" y1="10" x2="${cx}" y2="200" stroke="#59203b" stroke-width="1"/>
+            <line x1="10" y1="${cy}" x2="200" y2="${cy}" stroke="#59203b" stroke-width="1"/>
+            <text x="${cx}" y="18" text-anchor="middle" fill="#b99ab8" font-size="9" font-weight="bold">N</text>
+            <text x="${cx}" y="200" text-anchor="middle" fill="#b99ab8" font-size="9" font-weight="bold">S</text>
+            <text x="198" y="${cy+3}" text-anchor="end" fill="#b99ab8" font-size="9" font-weight="bold">E</text>
+            <text x="12" y="${cy+3}" text-anchor="start" fill="#b99ab8" font-size="9" font-weight="bold">W</text>
+            <circle cx="${cx}" cy="${cy}" r="4" fill="#a855f7"/>
+            ${deg !== null ? `<line x1="${cx}" y1="${cy}" x2="${tx}" y2="${ty}" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/><circle cx="${tx}" cy="${ty}" r="7" fill="${color}" fill-opacity="0.3" stroke="${color}" stroke-width="2"/>` : ''}
+          </svg>`;
+      };
+
+      btn.addEventListener('click', parse);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') parse(); });
+    }
+
     function render(opts = {}) {
       document.body.classList.toggle('compact-mode', state.compact);
       renderGuildSummary();
@@ -6549,7 +6935,7 @@
       }
       const filtersWrap = document.getElementById('sidebarFiltersSection');
       if (filtersWrap) {
-        const hideFilters = ['exercise', 'sharexp', 'wheel', 'huntfinder', 'imbuements', 'indirect_hunteds', 'akatsukii', 'map', 'profile'].includes(state.view);
+        const hideFilters = ['exercise', 'sharexp', 'wheel', 'huntfinder', 'imbuements', 'indirect_hunteds', 'akatsukii', 'map', 'profile', 'xp_calc', 'anti_fuga'].includes(state.view);
         filtersWrap.classList.toggle('hidden', hideFilters);
       }
 
@@ -6559,10 +6945,17 @@
           if (typeof updateShareXpLive === 'function') updateShareXpLive();
           return;
         }
-        if (state.view === 'wheel' || state.view === 'huntfinder' || state.view === 'imbuements' || state.view === 'indirect_hunteds' || state.view === 'akatsukii' || state.view === 'stamina') return;
+        if (['wheel', 'huntfinder', 'imbuements', 'indirect_hunteds', 'akatsukii', 'stamina', 'map', 'profile', 'xp_calc', 'anti_fuga'].includes(state.view)) return;
       }
 
       const container = document.getElementById('workspaceContainer');
+      const _savedWinY = window.scrollY || 0;
+      const _savedScrolls = [];
+      if (opts && opts.background && container) {
+        container.querySelectorAll('.overflow-x-auto, .overflow-auto, .overflow-y-auto').forEach((el, idx) => {
+          _savedScrolls.push({ idx, left: el.scrollLeft || 0, top: el.scrollTop || 0 });
+        });
+      }
       if (state.view === 'both') {
         container.innerHTML = renderGuildBoard('last_choice') + renderGuildBoard('divergentes');
       } else if (state.view === 'last_choice') {
@@ -6593,8 +6986,30 @@
         container.innerHTML = renderXpRankingView();
       } else if (state.view === 'stamina') {
         container.innerHTML = renderStaminaView();
+      } else if (state.view === 'xp_calc') {
+        container.innerHTML = renderXpCalcView();
+        setTimeout(bindXpCalcHandlers, 0);
+      } else if (state.view === 'anti_fuga') {
+        container.innerHTML = renderAntiFugaView();
       } else {
         container.innerHTML = renderDeathFeed();
+      }
+      if (state.view === 'map') {
+        setTimeout(bindExivaRadarHandlers, 0);
+      }
+      if (opts && opts.background && container && _savedScrolls.length) {
+        const curScrolls = container.querySelectorAll('.overflow-x-auto, .overflow-auto, .overflow-y-auto');
+        _savedScrolls.forEach(s => {
+          if (curScrolls[s.idx]) {
+            curScrolls[s.idx].scrollLeft = s.left;
+            curScrolls[s.idx].scrollTop = s.top;
+          }
+        });
+        if (window.scrollY !== _savedWinY) window.scrollTo(0, _savedWinY);
+      }
+      const afBadge = document.getElementById('tabCountAntiFuga');
+      if (afBadge && typeof CHAR_NAME_ALIASES !== 'undefined') {
+        afBadge.textContent = String(Object.keys(CHAR_NAME_ALIASES).length);
       }
     }
 
@@ -7174,7 +7589,7 @@
           : '--:--:--';
         badge.className = 'inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 text-emerald-600 dark:text-emerald-400 font-semibold';
         badge.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-emerald-500 pulse-dot"></span> SUPABASE AO VIVO · ' + hhmm;
-        box.className = 'rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2.5 text-[11px] leading-snug text-emerald-800 dark:text-emerald-200';
+        box.className = 'rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2.5 text-[11px] leading-snug text-emerald-300 dark:text-emerald-200';
         box.innerHTML = '<strong>Conectado ao Supabase!</strong> Online e mortes atualizam automaticamente em tempo real.';
       } else if (state.liveMode === 'connecting') {
         badge.className = 'inline-flex items-center gap-1.5 rounded-full bg-[#a855f7]/10 border border-[#a855f7]/30 px-2.5 py-0.5 text-[#a855f7] dark:text-[#ff7be5] font-semibold';
@@ -7184,7 +7599,7 @@
       } else {
         badge.className = 'inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 px-2.5 py-0.5 text-rose-600 dark:text-rose-300 font-semibold';
         badge.innerHTML = '<span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span> OFFLINE (SNAPSHOT)';
-        box.className = 'rounded-lg border border-rose-500/35 bg-rose-500/10 p-2.5 text-[11px] leading-snug text-rose-900 dark:text-rose-200 space-y-1.5';
+        box.className = 'rounded-lg border border-rose-500/35 bg-rose-500/10 p-2.5 text-[11px] leading-snug text-rose-300 dark:text-rose-200 space-y-1.5';
         const errMsg = state.lastSyncError || 'Não foi possível conectar ao Supabase.';
         box.innerHTML = '<div><strong>Sem conexão ao vivo:</strong> ' + escapeHtml(errMsg) + '</div>'
           + '<button type="button" id="retrySbBtn" class="w-full rounded bg-rose-600 hover:bg-rose-500 text-white py-1 text-[11px] font-bold">Tentar novamente</button>';
