@@ -103,7 +103,7 @@
       font-size: 0.72rem !important;
     }
 
-    /* === TEMA ÚNICO v56: ROXO ARCANO + BORDÔ PROFUNDO + OURO ÂMBAR === */
+    /* === TEMA ÚNICO v58: ROXO ARCANO + BORDÔ PROFUNDO + OURO ÂMBAR === */
     .dark body {
       background:
         radial-gradient(circle at 84% 6%, rgba(168, 85, 247, 0.14), transparent 36%),
@@ -330,7 +330,7 @@
       color: var(--text-muted) !important;
     }
   
-    /* === v56: MAGEERUSH RUNES, CARVED STONE & ANTIQUE PARCHMENT SCOREBOARD === */
+    /* === v58: MAGEERUSH RUNES, CARVED STONE & ANTIQUE PARCHMENT SCOREBOARD === */
     .mage-plaque {
       background: linear-gradient(180deg, #322430 0%, #1d131c 100%);
       border: 1px solid #6e5669;
@@ -402,7 +402,7 @@
       text-shadow: 0 0 5px rgba(255, 123, 229, 0.55), 0 0 12px rgba(168, 85, 247, 0.35);
     }
   
-    /* === v56: TRONO DE FERUMBRAS (#8) - DIVERGENTES ROXO NEON, VS AMBAR NEON, RUNAS TEAM DIVERGENTES === */
+    /* === v58: TRONO DE FERUMBRAS (#8) - DIVERGENTES ROXO NEON, VS AMBAR NEON, RUNAS TEAM DIVERGENTES === */
     html {
       font-size: 14px;
     }
@@ -510,7 +510,7 @@
             <div class="font-feru text-sm font-extrabold text-[#f4e6f7] dark:text-[#f5b942] truncate">Serdebra</div>
             <div class="text-[10px] font-semibold text-[#b99ab8] dark:text-[#b5bac1] flex items-center gap-1.5">
               <span>War Monitor</span>
-              <span class="rounded-full bg-[#c9a24a]/20 border border-[#c9a24a]/50 px-1.5 py-0.2 text-[9px] font-bold text-[#e6c675]">v56</span>
+              <span class="rounded-full bg-[#c9a24a]/20 border border-[#c9a24a]/50 px-1.5 py-0.2 text-[9px] font-bold text-[#e6c675]">v58</span>
             </div>
           </div>
         </div>
@@ -1395,7 +1395,7 @@
       const nowMs = Date.now();
       const divOnline = state.players.filter(p => p.guild === 'divergentes' && p.online).length;
       const lcOnline = state.players.filter(p => p.guild === 'last_choice' && p.online).length;
-      const isPvP = d => String(d.kind || '').toLowerCase() === 'pvp';
+      const isPvP = d => classifyDeathKind(d.name, d.killers || d.reason, d.kind) === 'PvP';
 
       const allDeaths = Array.isArray(state.deaths) ? state.deaths : [];
       const divDeathsAll = allDeaths.filter(d => d.guild === 'divergentes');
@@ -1472,9 +1472,9 @@
         },
       ];
 
-      const totalPvp = Math.max(1, divFrags + lcFrags);
-      const divPct = Math.round((divFrags / totalPvp) * 100);
-      const lcPct = 100 - divPct;
+      const rawTotalPvp = divFrags + lcFrags;
+      const divPct = rawTotalPvp > 0 ? Math.round((divFrags / rawTotalPvp) * 100) : 50;
+      const lcPct = rawTotalPvp > 0 ? (100 - divPct) : 50;
       const recentTicker = [...allDeaths]
         .sort((a, b) => (b.ts || 0) - (a.ts || 0))
         .slice(0, 5);
@@ -6090,7 +6090,7 @@
         return true;
       });
 
-      const isPvP = d => String(d.kind || '').toLowerCase() === 'pvp';
+      const isPvP = d => classifyDeathKind(d.name, d.killers || d.reason, d.kind) === 'PvP';
       const divAll = filtered.filter(d => d.guild === 'divergentes');
       const lcAll = filtered.filter(d => d.guild === 'last_choice');
       const divPvP = divAll.filter(isPvP);
@@ -7566,15 +7566,38 @@
       };
     }
 
+    function classifyDeathKind(victimName, reasonStr, rawKind) {
+      const k = String(rawKind || '').trim().toLowerCase();
+      if (k !== 'pvp') return 'PvE';
+      const vLow = String(victimName || '').trim().toLowerCase();
+      const r = String(reasonStr || '');
+      if (!vLow || !r) return 'PvP';
+      const m = r.match(/by\s+(.+?)\.?$/i);
+      if (!m) return 'PvP';
+      const parts = m[1].split(/,\s*|\s+and\s+/i).map(s => s.trim().replace(/\.$/, '')).filter(Boolean);
+      const hasSelf = parts.some(x => x.toLowerCase() === vLow);
+      if (!hasSelf) return 'PvP';
+      const others = parts.filter(x => x.toLowerCase() !== vLow);
+      const knownPlayers = new Set((state.players || []).map(pl => String(pl.name || '').trim().toLowerCase()));
+      if (typeof CHAR_NAME_ALIASES !== 'undefined') {
+        Object.keys(CHAR_NAME_ALIASES).forEach(oldN => knownPlayers.add(String(oldN).trim().toLowerCase()));
+        Object.values(CHAR_NAME_ALIASES).forEach(newN => knownPlayers.add(String(newN).trim().toLowerCase()));
+      }
+      const otherIsPlayer = others.some(x => knownPlayers.has(x.toLowerCase()));
+      return otherIsPlayer ? 'PvP' : 'PvE';
+    }
+
     function mapDbDeath(d) {
+      const reason = d.reason || 'Desconhecido';
+      const canonName = (typeof resolveCanonicalName === 'function') ? resolveCanonicalName(d.char_name) : d.char_name;
       return {
         id: d.id,
         name: d.char_name,
         guild: d.guild_id,
         level: Number(d.level) || 0,
         voc: 'ED',
-        killers: d.reason || 'Desconhecido',
-        kind: d.kind || 'PvE',
+        killers: reason,
+        kind: classifyDeathKind(canonName || d.char_name, reason, d.kind),
         ts: new Date(d.killed_at).getTime(),
       };
     }
