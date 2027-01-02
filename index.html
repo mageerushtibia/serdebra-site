@@ -5022,7 +5022,44 @@
       }
       return Array.from(merged.values());
     }
+    // --- TRAVA DE ADMIN (Hunteds Indiretos) ---
+    // Cole abaixo o hash SHA-256 da sua senha de admin (gere no PowerShell; nunca coloque a senha em texto puro).
+    const INDIRECT_ADMIN_PASS_HASH = '00ef8a4fe1d7940f7370ea788f9c93e9f16ef8d1e6240cb6c29c431d754c357a';
+    const INDIRECT_ADMIN_SESSION_KEY = 'serdebra_ind_admin_unlocked_v1';
+
+    function isIndirectAdminUnlocked() {
+      try { return sessionStorage.getItem(INDIRECT_ADMIN_SESSION_KEY) === '1'; } catch { return false; }
+    }
+    function setIndirectAdminUnlocked(flag) {
+      try {
+        if (flag) sessionStorage.setItem(INDIRECT_ADMIN_SESSION_KEY, '1');
+        else sessionStorage.removeItem(INDIRECT_ADMIN_SESSION_KEY);
+      } catch {}
+    }
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(String(text || ''));
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    async function promptIndirectAdminUnlock() {
+      if (!INDIRECT_ADMIN_PASS_HASH) {
+        alert('Senha de admin ainda nao configurada. Defina INDIRECT_ADMIN_PASS_HASH no index.html usando o comando PowerShell.');
+        return false;
+      }
+      const pwd = window.prompt('Digite a senha de Admin para editar Hunteds Indiretos:');
+      if (pwd === null || pwd === '') return false;
+      const hash = await sha256Hex(pwd);
+      if (hash.toLowerCase() === INDIRECT_ADMIN_PASS_HASH.toLowerCase()) {
+        setIndirectAdminUnlocked(true);
+        if (typeof showToast === 'function') showToast('Modo Admin desbloqueado nesta aba.');
+        return true;
+      }
+      alert('Senha incorreta.');
+      return false;
+    }
+
     function saveIndirectHunteds() {
+      if (!isIndirectAdminUnlocked()) return;
       try { localStorage.setItem('serdebra_indirect_hunteds_v2', JSON.stringify(state.indirectHunteds)); } catch {}
       try {
         if (typeof sbClient !== 'undefined' && sbClient && state.indirectCloudReady) {
@@ -5093,7 +5130,6 @@
     }
 
     state.indirectHunteds = loadIndirectHunteds();
-    saveIndirectHunteds();
     state.indirectLive = loadIndirectLiveCache(); // nameLower -> { online, level, vocation, world, guild, fetched, notFound, ts }
     state.indirectFilter = '';
     state.indirectStatusFilter = 'all';
@@ -5382,7 +5418,9 @@
             <td class="px-3 py-2 text-right whitespace-nowrap space-x-1">
               ${tibSpyBtnHtml(lookupName)}
               <button type="button" data-ind-exiva="${escapeHtml(it.name)}" class="rounded bg-[#7f1d35] hover:bg-[#a855f7] text-white px-2 py-0.5 text-[10px] font-bold">Exiva</button>
-              <button type="button" data-ind-remove="${escapeHtml(it.name)}" class="rounded bg-rose-500/15 hover:bg-rose-500/15 text-rose-300 px-2 py-0.5 text-[10px] font-bold">Remover</button>
+              ${isIndirectAdminUnlocked()
+                ? `<button type="button" data-ind-remove="${escapeHtml(it.name)}" class="rounded bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 px-2 py-0.5 text-[10px] font-bold">Remover</button>`
+                : `<span title="Somente admin pode remover" class="inline-block rounded bg-[#2e0f20] border border-[#59203b] text-[#b99ab8] px-1.5 py-0.5 text-[10px] font-bold">🔒</span>`}
             </td>
           </tr>
         `;
@@ -5435,6 +5473,7 @@
                 <span id="indCountBadge" class="rounded-lg bg-amber-500/15 text-amber-300 border border-amber-300 px-2.5 py-1 text-xs font-extrabold">${onCount} online · ${state.indirectHunteds.length} total</span>
                 <button type="button" id="indRefreshBtn" class="rounded-lg bg-[#190b1a] hover:bg-[#240d1d] dark:bg-emerald-500 dark:text-[#f4e6f7] text-white px-3 py-1 text-xs font-extrabold">${state.indirectLoading ? `Atualizando (${state.indirectProgress || '...'})` : '🔄 Atualizar online / dados'}</button>
                 <button type="button" id="indCopyExivaBtn" class="rounded-lg bg-[#7f1d35] hover:bg-[#a855f7] text-white px-3 py-1 text-xs font-extrabold">📋 Exiva online</button>
+                <button type="button" id="indAdminToggleBtn" class="${isIndirectAdminUnlocked() ? 'rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400 px-3 py-1 text-xs font-extrabold' : 'rounded-lg bg-[#2e0f20] hover:bg-[#3d152a] text-amber-300 border border-amber-500/40 px-3 py-1 text-xs font-extrabold'}">${isIndirectAdminUnlocked() ? '🔓 Admin ativo · Bloquear' : '🔒 Editar (Admin)'}</button>
                 <a href="https://tibspy.com" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-violet-600 hover:bg-violet-500 text-white px-3 py-1 text-xs font-extrabold">🕵️ Abrir TibSpy ↗</a>
               </div>
             </div>
@@ -5457,12 +5496,18 @@
               <div class="lg:col-span-5">
                 <input id="indFilterInput" type="text" autocomplete="off" value="${escapeHtml(state.indirectFilter)}" placeholder="Filtrar nome, vocação, mundo, guild ou observação..." class="w-full rounded-xl border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-obs-bg px-3 py-2 text-xs text-[#f4e6f7] dark:text-[#f4e6f7]" />
               </div>
+              ${isIndirectAdminUnlocked() ? `
               <div class="lg:col-span-5">
                 <textarea id="indBulkInput" rows="1" placeholder="Adicionar player(s) — 1 por linha (ex.: Nome | saiu em DD/MM)" class="w-full rounded-xl border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-obs-bg px-3 py-2 text-xs text-[#f4e6f7] dark:text-[#f4e6f7]"></textarea>
               </div>
               <div class="lg:col-span-2">
-                <button type="button" id="indAddBtn" class="w-full h-full min-h-[34px] rounded-xl bg-amber-500 hover:bg-amber-400 text-[#f4e6f7] font-extrabold text-xs px-3 py-2">➕ Adicionar</button>
+                <button type="button" id="indAddBtn" class="w-full h-full min-h-[34px] rounded-xl bg-amber-500 hover:bg-amber-400 text-[#190b1a] font-extrabold text-xs px-3 py-2">➕ Adicionar</button>
               </div>
+              ` : `
+              <div class="lg:col-span-7 flex items-center justify-end gap-2 rounded-xl border border-[#59203b] bg-[#190b1a]/70 px-3 py-2 text-[11px] text-[#b99ab8]">
+                <span>🔒 Adicionar e remover hunteds está travado por senha de Admin.</span>
+              </div>
+              `}
             </div>
 
             <div class="overflow-x-auto rounded-xl border border-[#59203b] dark:border-[#59203b]">
@@ -6375,11 +6420,31 @@
         if (typeof copyExiva === 'function') copyExiva(exBtn.dataset.indExiva);
         return;
       }
+      if (e.target.closest('#indAdminToggleBtn')) {
+        if (isIndirectAdminUnlocked()) {
+          setIndirectAdminUnlocked(false);
+          if (typeof showToast === 'function') showToast('Edição de Hunteds Indiretos bloqueada.');
+          render({ background: true });
+        } else {
+          promptIndirectAdminUnlock().then((ok) => {
+            if (ok) render({ background: true });
+          });
+        }
+        return;
+      }
       const rmBtn = e.target.closest('[data-ind-remove]');
       if (rmBtn) {
+        if (!isIndirectAdminUnlocked()) {
+          alert('Somente Admin pode remover hunteds indiretos.');
+          return;
+        }
         const name = rmBtn.dataset.indRemove;
+        if (!window.confirm(`Remover "${name}" dos Hunteds Indiretos?`)) return;
         state.indirectHunteds = state.indirectHunteds.filter(x => x.name.toLowerCase() !== name.toLowerCase());
-        saveIndirectHunteds();
+        try { localStorage.setItem('serdebra_indirect_hunteds_v2', JSON.stringify(state.indirectHunteds)); } catch {}
+        if (typeof sbClient !== 'undefined' && sbClient && state.indirectCloudReady) {
+          Promise.resolve(sbClient.from('indirect_hunteds').delete().eq('name', name)).catch(() => {});
+        }
         updateIndirectTableLive();
         return;
       }
@@ -6407,6 +6472,10 @@
       }
       if (e.target.closest('#akaRefreshBtn')) { refreshAkatsukiiLive(); return; }
       if (e.target.closest('#indAddBtn')) {
+        if (!isIndirectAdminUnlocked()) {
+          alert('Somente Admin pode adicionar hunteds indiretos.');
+          return;
+        }
         const ta = document.getElementById('indBulkInput');
         if (!ta) return;
         const lines = ta.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
