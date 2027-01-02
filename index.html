@@ -103,7 +103,7 @@
       font-size: 0.72rem !important;
     }
 
-    /* === TEMA ÚNICO v58: ROXO ARCANO + BORDÔ PROFUNDO + OURO ÂMBAR === */
+    /* === TEMA ÚNICO v59: ROXO ARCANO + BORDÔ PROFUNDO + OURO ÂMBAR === */
     .dark body {
       background:
         radial-gradient(circle at 84% 6%, rgba(168, 85, 247, 0.14), transparent 36%),
@@ -330,7 +330,7 @@
       color: var(--text-muted) !important;
     }
   
-    /* === v58: MAGEERUSH RUNES, CARVED STONE & ANTIQUE PARCHMENT SCOREBOARD === */
+    /* === v59: MAGEERUSH RUNES, CARVED STONE & ANTIQUE PARCHMENT SCOREBOARD === */
     .mage-plaque {
       background: linear-gradient(180deg, #322430 0%, #1d131c 100%);
       border: 1px solid #6e5669;
@@ -402,7 +402,7 @@
       text-shadow: 0 0 5px rgba(255, 123, 229, 0.55), 0 0 12px rgba(168, 85, 247, 0.35);
     }
   
-    /* === v58: TRONO DE FERUMBRAS (#8) - DIVERGENTES ROXO NEON, VS AMBAR NEON, RUNAS TEAM DIVERGENTES === */
+    /* === v59: TRONO DE FERUMBRAS (#8) - DIVERGENTES ROXO NEON, VS AMBAR NEON, RUNAS TEAM DIVERGENTES === */
     html {
       font-size: 14px;
     }
@@ -510,7 +510,7 @@
             <div class="font-feru text-sm font-extrabold text-[#f4e6f7] dark:text-[#f5b942] truncate">Serdebra</div>
             <div class="text-[10px] font-semibold text-[#b99ab8] dark:text-[#b5bac1] flex items-center gap-1.5">
               <span>War Monitor</span>
-              <span class="rounded-full bg-[#c9a24a]/20 border border-[#c9a24a]/50 px-1.5 py-0.2 text-[9px] font-bold text-[#e6c675]">v58</span>
+              <span class="rounded-full bg-[#c9a24a]/20 border border-[#c9a24a]/50 px-1.5 py-0.2 text-[9px] font-bold text-[#e6c675]">v59</span>
             </div>
           </div>
         </div>
@@ -896,6 +896,7 @@
       shareMyLevel: 500,
       shareFriendLevel: '',
       shareOnlyOnline: true,
+      shareVocFilter: 'ALL',
       view: 'both', // 'both' | 'last_choice' | 'divergentes' | 'deaths'
       deathGuildFilter: 'all',
       deathPeriodFilter: 'today', // 'all' | 'last_choice' | 'divergentes'
@@ -2692,6 +2693,18 @@
       `;
     }
 
+
+    document.addEventListener('click', e => {
+      const vocBtn = e.target.closest && e.target.closest('[data-share-voc]');
+      if (!vocBtn) return;
+      state.shareVocFilter = vocBtn.dataset.shareVoc || 'ALL';
+      document.querySelectorAll('[data-share-voc]').forEach(btn => {
+        const active = btn.dataset.shareVoc === state.shareVocFilter;
+        btn.className = `rounded-md border px-2 py-1 text-[10px] font-bold transition ${active ? 'bg-[#a855f7] border-[#ff7be5] text-white shadow-sm' : 'bg-[#2e0f20] border-[#59203b] text-[#b99ab8] hover:text-[#f4e6f7] hover:border-[#a855f7]/60'}`;
+      });
+      updateShareXpLive();
+    });
+
     document.addEventListener('input', e => {
       if (e.target.id === 'exCurInput') {
         const clean = e.target.value.replace(/\D/g, '').slice(0, 3);
@@ -2820,16 +2833,18 @@
     }
 
     function buildShareAlliesSection(calc) {
+      const vocFilter = String(state.shareVocFilter || 'ALL').toUpperCase();
       const alliesInRange = !calc.valid ? [] : state.players
         .filter(p => p.guild === 'divergentes')
         .filter(p => !state.shareOnlyOnline || p.online)
+        .filter(p => vocFilter === 'ALL' || String(p.voc || '').toUpperCase() === vocFilter)
         .filter(p => p.level >= calc.minLvl && p.level <= calc.maxLvl)
         .sort((a, b) => (b.online - a.online) || (b.level - a.level));
 
       const bodyHtml = !calc.valid
         ? `<div class="p-5 text-center text-xs text-[#b99ab8] dark:text-[#f4e6f7]">Digite seu level acima para ver os aliados na faixa.</div>`
         : alliesInRange.length === 0
-          ? `<div class="p-5 text-center text-xs text-[#b99ab8] dark:text-[#f4e6f7]">Nenhum membro da Divergentes ${state.shareOnlyOnline ? 'online ' : ''}na faixa <strong>${calc.minLvl.toLocaleString('pt-BR')} – ${calc.maxLvl.toLocaleString('pt-BR')}</strong>.</div>`
+          ? `<div class="p-5 text-center text-xs text-[#b99ab8] dark:text-[#f4e6f7]">Nenhum membro da Divergentes ${vocFilter !== 'ALL' ? `<strong>${vocFilter}</strong> ` : ''}${state.shareOnlyOnline ? 'online ' : ''}na faixa <strong>${calc.minLvl.toLocaleString('pt-BR')} – ${calc.maxLvl.toLocaleString('pt-BR')}</strong>.</div>`
           : `<div class="divide-y divide-[#59203b]/60 dark:divide-[#59203b]/60 max-h-80 overflow-y-auto">` +
             alliesInRange.map(p => `
               <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs hover:bg-[#2e0f20] dark:hover:bg-[#3d152a]">
@@ -2952,12 +2967,26 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="rounded-2xl border border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#1a2438] overflow-hidden shadow-sm">
-              <div class="flex items-center justify-between gap-2 px-4 py-3 border-b border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#240d1d]">
-                <div class="text-xs font-bold text-[#f4e6f7] dark:text-[#f4e6f7]">👥 Divergentes na sua faixa <span id="shareAlliesCount">(${allies.count})</span></div>
-                <label class="inline-flex items-center gap-1.5 text-xs font-medium text-[#b99ab8] dark:text-[#f4e6f7] cursor-pointer">
-                  <input id="shareOnlyOnlineChk" type="checkbox" ${state.shareOnlyOnline ? 'checked' : ''} class="accent-emerald-500 h-4 w-4">
-                  <span>Só online</span>
-                </label>
+              <div class="px-4 py-3 border-b border-[#59203b] dark:border-[#59203b] bg-[#240d1d] dark:bg-[#240d1d] space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-xs font-bold text-[#f4e6f7] dark:text-[#f4e6f7]">👥 Divergentes na sua faixa <span id="shareAlliesCount">(${allies.count})</span></div>
+                  <label class="inline-flex items-center gap-1.5 text-xs font-medium text-[#b99ab8] dark:text-[#f4e6f7] cursor-pointer">
+                    <input id="shareOnlyOnlineChk" type="checkbox" ${state.shareOnlyOnline ? 'checked' : ''} class="accent-emerald-500 h-4 w-4">
+                    <span>Só online</span>
+                  </label>
+                </div>
+                <div id="shareVocFilterBar" class="flex flex-wrap gap-1.5">
+                  ${[
+                    { id: 'ALL', lbl: 'Todas', tip: 'Todas as vocações' },
+                    { id: 'EK', lbl: 'EK · Elite Knight', tip: 'Filtrar Elite Knight' },
+                    { id: 'ED', lbl: 'ED · Elder Druid', tip: 'Filtrar Elder Druid' },
+                    { id: 'MS', lbl: 'MS · Master Sorcerer', tip: 'Filtrar Master Sorcerer' },
+                    { id: 'RP', lbl: 'RP · Royal Paladin', tip: 'Filtrar Royal Paladin' },
+                  ].map(v => {
+                    const active = String(state.shareVocFilter || 'ALL').toUpperCase() === v.id;
+                    return `<button type="button" data-share-voc="${v.id}" title="${v.tip}" class="rounded-md border px-2 py-1 text-[10px] font-bold transition ${active ? 'bg-[#a855f7] border-[#ff7be5] text-white shadow-sm' : 'bg-[#2e0f20] border-[#59203b] text-[#b99ab8] hover:text-[#f4e6f7] hover:border-[#a855f7]/60'}">${v.lbl}</button>`;
+                  }).join('')}
+                </div>
               </div>
               <div id="shareAlliesBody">${allies.bodyHtml}</div>
             </div>
